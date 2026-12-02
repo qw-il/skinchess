@@ -1,0 +1,66 @@
+<!doctype html>
+<!-- A stand-in for a chess.com game page: same board/piece markup, no real chess.com code.
+     dev/e2e.js serves this at https://www.chess.com/game/test so the real extension injects into it. -->
+<html>
+<head>
+<meta charset="utf-8">
+<title>chess.com mock</title>
+<style>
+  body { margin: 0; background: #302e2b; font-family: system-ui; color: #fff; display: flex; gap: 24px; padding: 24px; }
+  wc-chess-board { display: block; position: relative; width: 560px; height: 560px; background-color: #769656;
+    background-image: linear-gradient(45deg,#eeeed2 25%,transparent 25%,transparent 75%,#eeeed2 75%),linear-gradient(45deg,#eeeed2 25%,transparent 25%,transparent 75%,#eeeed2 75%);
+    background-size: 140px 140px; background-position: 0 0, 70px 70px; }
+  .piece { position: absolute; left: 0; top: 0; width: 12.5%; height: 12.5%; background-size: 100%; cursor: grab; }
+  .highlight { position: absolute; left: 0; top: 0; width: 12.5%; height: 12.5%; background-color: rgb(255,255,51); opacity: .5; }
+  .coordinates { position: absolute; inset: 0; pointer-events: none; }
+  .coordinate-light { fill: #769656; } .coordinate-dark { fill: #eeeed2; }
+  .coordinates text { font-size: 2.8px; font-weight: 600; }
+</style>
+<script>
+  // Generate square-XY transforms like chess.com.
+  let css = '';
+  for (let f = 1; f <= 8; f++) for (let r = 1; r <= 8; r++) {
+    css += `wc-chess-board .square-${f}${r}{transform:translate(${(f-1)*100}%,${(8-r)*100}%)}`;
+    css += `wc-chess-board.flipped .square-${f}${r}{transform:translate(${(8-f)*100}%,${(r-1)*100}%)}`;
+  }
+  document.head.insertAdjacentHTML('beforeend', `<style>${css}</style>`);
+</script>
+</head>
+<body>
+  <wc-chess-board class="board" id="board-single"></wc-chess-board>
+  <div id="side"><h3>Mock game</h3></div>
+<script>
+  const board = document.getElementById('board-single');
+  let coords = '<svg viewBox="0 0 100 100" class="coordinates">';
+  for (let i = 0; i < 8; i++) {
+    coords += `<text x="0.75" y="${i*12.5+3.5}" class="${i%2===0?'coordinate-light':'coordinate-dark'}">${8-i}</text>`;
+    coords += `<text x="${i*12.5+10}" y="99" class="${i%2===0?'coordinate-dark':'coordinate-light'}">${'abcdefgh'[i]}</text>`;
+  }
+  board.innerHTML = coords + '</svg>';
+  function setFen(fen) {
+    board.querySelectorAll('.piece,.highlight').forEach(e => e.remove());
+    fen.split(' ')[0].split('/').forEach((row, i) => {
+      let f = 1;
+      for (const ch of row) {
+        if (/\d/.test(ch)) { f += +ch; continue; }
+        const d = document.createElement('div');
+        d.className = `piece ${ch === ch.toUpperCase() ? 'w' : 'b'}${ch.toLowerCase()} square-${f}${8-i}`;
+        board.appendChild(d); f++;
+      }
+    });
+  }
+  function move(from, to) {
+    const p = board.querySelector(`.piece.square-${from}`);
+    const v = board.querySelector(`.piece.square-${to}`);
+    if (v) v.remove();
+    p.className = p.className.replace(`square-${from}`, `square-${to}`);
+    board.querySelectorAll('.highlight').forEach(e => e.remove());
+    for (const s of [from, to]) board.insertAdjacentHTML('afterbegin', `<div class="highlight square-${s}"></div>`);
+  }
+  function gameOver() {
+    document.getElementById('side').insertAdjacentHTML('beforeend', '<div class="game-over-modal-content">White won</div>');
+  }
+  setFen('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR');
+</script>
+</body>
+</html>
