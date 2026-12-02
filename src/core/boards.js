@@ -14,6 +14,7 @@
     midnight: { name: 'Midnight', light: '#6d72a3', dark: '#2b2e55', texture: 'noise', highlight: 'rgba(255,200,90,0.5)' },
     ice: { name: 'Glacier', light: '#f1fbff', dark: '#9cd2ea', texture: 'ice', highlight: 'rgba(80,160,255,0.45)' },
     neon: { name: 'Neon Grid', light: '#181833', dark: '#0c0c1c', texture: 'grid', gridColor: '#ff3fd2', gridColor2: '#3ff8ff', highlight: 'rgba(63,248,255,0.4)', coordOnLight: '#ff7be3', coordOnDark: '#3ff8ff' },
+    pixel: { name: 'Pixel Slate', light: '#b9c3d3', dark: '#7a87a2', texture: 'bevel', highlight: 'rgba(255,212,94,0.55)' },
     custom: { name: 'Custom', light: '#e8dcc4', dark: '#7a5a3c', texture: 'none', highlight: 'rgba(255,220,90,0.5)' },
   };
 
@@ -57,6 +58,19 @@
             '<linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.35"/><stop offset="0.5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="0.25"/></linearGradient>',
           layer: '<rect width="800" height="800" filter="url(#t)" opacity="0.7"/><rect width="800" height="800" fill="url(#sh)"/>',
         };
+      case 'bevel': {
+        // Chunky pixel-art bevel: lit top/left edge, shaded bottom/right edge on every square.
+        let lit = '';
+        let shade = '';
+        for (let r = 0; r < 8; r++)
+          for (let c = 0; c < 8; c++) {
+            const x = c * 100;
+            const y = r * 100;
+            lit += `M${x} ${y}h100v8h-92v92h-8z`;
+            shade += `M${x + 100} ${y + 100}h-100v-8h92v-92h8z`;
+          }
+        return { defs: '', layer: `<path d="${lit}" fill="#fff" opacity="0.28"/><path d="${shade}" fill="#1c1a2c" opacity="0.22"/>` };
+      }
       default:
         return { defs: '', layer: '' };
     }

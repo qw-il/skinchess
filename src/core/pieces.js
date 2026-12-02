@@ -134,6 +134,20 @@
       b: { fill: ['#6e001c', '#ff9fb2', '#d0103a', '#4a0012'], stroke: '#3a000e', detail: '#ffd0da', sw: 0.9, sheen: 0.3, shine: 0.85 },
       accent: { w: '#3dffa0', b: '#ff3d6a' },
     },
+    pixel: {
+      name: 'Pixel Classic',
+      pixel: true,
+      w: { ramp: ['#ffffff', '#e4eaf2', '#bcc7d8', '#8c9ab4', '#5f6b88'], outline: '#1c1a2c', sticker: '#ffffff', shadow: 'rgba(28,26,60,0.35)' },
+      b: { ramp: ['#8e9cc0', '#5d6888', '#414a66', '#2d3249', '#1d1f31'], outline: '#121120', sticker: '#ffffff', shadow: 'rgba(28,26,60,0.35)' },
+      accent: { w: '#e4eaf2', b: '#8e9cc0' },
+    },
+    pixelRoyal: {
+      name: 'Pixel Gold & Indigo',
+      pixel: true,
+      w: { ramp: ['#fff7d1', '#ffd45e', '#f6a535', '#c8652c', '#7d2f27'], outline: '#2a1418', sticker: '#ffffff', shadow: 'rgba(28,26,60,0.35)' },
+      b: { ramp: ['#94aef0', '#5c74d0', '#3c4ca4', '#283276', '#191c4c'], outline: '#100f2a', sticker: '#ffffff', shadow: 'rgba(28,26,60,0.35)' },
+      accent: { w: '#ffd45e', b: '#7f97ff' },
+    },
     flat: {
       name: 'Flat Minimal',
       w: { fill: '#fafafa', stroke: '#3a3a3a', detail: '#9a9a9a', sw: 1, flat: true },
@@ -149,6 +163,7 @@
   function pieceSVG(setId, color, type) {
     const set = SETS[setId] || SETS.studio;
     const m = set[color];
+    if (set.pixel) return SC.pixelPieceSVG(setId, m, type);
     const parts = GEOMETRY[type] || GEOMETRY.p;
     const bodies = parts.filter((p) => p[2] === 'body');
     const defs = [];

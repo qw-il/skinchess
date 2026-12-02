@@ -6,10 +6,10 @@ All artwork is original and generated procedurally as SVG at runtime, so the ext
 
 ## Features
 
-**Piece sets (9):** Studio Matte, Aurora Pastel, Ivory & Ebony, Neon Arcade, Royal Gold, Crystal Glass, Frost & Magma, Emerald & Ruby, Flat Minimal
+**Piece sets (11):** Studio Matte, Aurora Pastel, Pixel Classic, Pixel Gold & Indigo, Ivory & Ebony, Neon Arcade, Royal Gold, Crystal Glass, Frost & Magma, Emerald & Ruby, Flat Minimal
 **Piece aura:** none, drop shadow, glow, pulsing glow
 
-**Board themes (11):** Walnut, Maple, Marble, Obsidian, Ocean, Forest, Sakura, Midnight, Glacier, Neon Grid, plus a **Custom** theme with your own colours.
+**Board themes (12):** Walnut, Pixel Slate, Maple, Marble, Obsidian, Ocean, Forest, Sakura, Midnight, Glacier, Neon Grid, plus a **Custom** theme with your own colours.
 Coordinates and move highlights recolour to match the theme.
 
 **Animations**
@@ -42,6 +42,7 @@ Chrome shows a harmless "Unrecognized manifest key `browser_specific_settings`" 
 manifest.json            MV3 manifest; the content script runs on chess.com at document_start
 src/core/settings.js     defaults + chrome.storage.sync helpers
 src/core/pieces.js       piece silhouettes (45×45 SVG) × material styles → SVG per piece
+src/core/pixelpieces.js  pixel-art sprites: hand-drawn masks → auto shading, outline, sticker border, shadow
 src/core/boards.js       8×8 SVG boards with feTurbulence textures (wood, marble, ice, grid…)
 src/core/styles.js       builds the CSS that overrides chess.com's .piece.wp / board backgrounds
 src/core/watcher.js      MutationObserver on <wc-chess-board>; diffs `.piece.wX.square-FR`

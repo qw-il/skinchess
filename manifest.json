@@ -26,6 +26,7 @@
       "js": [
         "src/core/settings.js",
         "src/core/pieces.js",
+        "src/core/pixelpieces.js",
         "src/core/boards.js",
         "src/core/styles.js",
         "src/core/effects.js",

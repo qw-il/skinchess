@@ -94,9 +94,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   }
   await popup.click('.tab[data-tab="pieces"]');
   await popup.selectOption('#pieceAura', 'pulse');
-  for (const id of ['royal', 'glass', 'elemental', 'gems', 'flat', 'ivory']) await popup.click(`#pieceGrid .card[data-value="${id}"]`);
+  for (const id of ['royal', 'glass', 'elemental', 'gems', 'flat', 'pixelRoyal', 'pixel']) await popup.click(`#pieceGrid .card[data-value="${id}"]`);
   await popup.click('.tab[data-tab="board"]');
-  for (const id of ['marble', 'obsidian', 'ocean', 'sakura', 'ice', 'custom', 'walnut']) await popup.click(`#boardGrid .card[data-value="${id}"]`);
+  for (const id of ['marble', 'obsidian', 'ocean', 'sakura', 'ice', 'custom', 'walnut', 'pixel']) await popup.click(`#boardGrid .card[data-value="${id}"]`);
   await popup.click('.tab[data-tab="pieces"]');
   await popup.click('#demoBtn');
   await sleep(4000);
