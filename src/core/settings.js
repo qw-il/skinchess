@@ -5,7 +5,7 @@
 
   SC.DEFAULTS = Object.freeze({
     enabled: true,
-    pieceSet: 'ivory',
+    pieceSet: 'studio',
     boardTheme: 'walnut',
     customLight: '#e8dcc4',
     customDark: '#7a5a3c',

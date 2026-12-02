@@ -2,11 +2,11 @@
 
 A browser extension that re-skins **chess.com** with custom piece sets and board themes, and adds animations: move effects, capture effects and game-over celebrations.
 
-All artwork is original and generated procedurally as SVG at runtime, so the extension ships no image assets apart from its icon.
+All artwork is original and generated procedurally as SVG at runtime, so the extension ships no image assets apart from its icon. Pieces share a modern, curved silhouette with studio lighting (top-down sheen, specular highlight, soft contact shadow) and differ only in material.
 
 ## Features
 
-**Piece sets (7):** Ivory & Ebony, Neon Arcade, Royal Gold, Crystal Glass, Frost & Magma, Emerald & Ruby, Flat Minimal
+**Piece sets (9):** Studio Matte, Aurora Pastel, Ivory & Ebony, Neon Arcade, Royal Gold, Crystal Glass, Frost & Magma, Emerald & Ruby, Flat Minimal
 **Piece aura:** none, drop shadow, glow, pulsing glow
 
 **Board themes (11):** Walnut, Maple, Marble, Obsidian, Ocean, Forest, Sakura, Midnight, Glacier, Neon Grid, plus a **Custom** theme with your own colours.
