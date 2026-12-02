@@ -30,33 +30,29 @@
     </section>
 
     <nav class="tabs" role="tablist">
-      <button class="tab active" data-tab="pieces" role="tab">Pieces</button>
-      <button class="tab" data-tab="board" role="tab">Board</button>
+      <button class="tab active" data-tab="style" role="tab">Style</button>
       <button class="tab" data-tab="effects" role="tab">Effects</button>
     </nav>
 
     <main>
-      <section class="panel active" id="tab-pieces">
-        <div class="grid pieces" id="pieceGrid"></div>
+      <section class="panel active" id="tab-style">
+        <div class="showcase">
+          <div class="showcase-title"><strong>Emerald &amp; Crystal</strong><span>Faceted Slate board</span></div>
+          <div class="showcase-row" id="showcaseBlack"></div>
+          <div class="showcase-row" id="showcaseWhite"></div>
+        </div>
         <div class="row">
           <label for="pieceAura">Piece aura</label>
           <select id="pieceAura">
             <option value="none">None</option>
-            <option value="shadow">Drop shadow</option>
-            <option value="glow">Glow</option>
+            <option value="shadow">Soft shadow</option>
+            <option value="glow">Gem glow</option>
             <option value="pulse">Pulsing glow</option>
           </select>
         </div>
-      </section>
-
-      <section class="panel" id="tab-board">
-        <div class="grid boards" id="boardGrid"></div>
-        <div class="row custom-colors" id="customColors">
-          <label>Custom colours</label>
-          <span class="colors">
-            <input type="color" id="customLight" title="Light squares" />
-            <input type="color" id="customDark" title="Dark squares" />
-          </span>
+        <div class="row">
+          <label for="boardFrame">Gold board frame</label>
+          <input type="checkbox" id="boardFrame" class="check" />
         </div>
         <div class="row">
           <label for="showCoordinates">Show coordinates</label>
@@ -65,7 +61,7 @@
         <div class="row">
           <label for="highlightStyle">Move highlights</label>
           <select id="highlightStyle">
-            <option value="theme">Match theme</option>
+            <option value="theme">Gold</option>
             <option value="default">chess.com default</option>
           </select>
         </div>
@@ -118,7 +114,6 @@
 
     <script src="../src/core/settings.js"></script>
     <script src="../src/core/pieces.js"></script>
-    <script src="../src/core/pixelpieces.js"></script>
     <script src="../src/core/boards.js"></script>
     <script src="../src/core/styles.js"></script>
     <script src="../src/core/effects.js"></script>

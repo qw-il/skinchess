@@ -1,243 +1,228 @@
-/* SkinChess — original procedurally-styled SVG piece sets.
- * One shared modern silhouette geometry (45x45 viewBox, ground line y=42) + per-set materials.
- * Rendering layers: soft contact shadow → shaded bodies → clipped top-light sheen →
- * specular highlight → engraved details. */
+/* SkinChess — "Emerald & Crystal" faceted piece set (original vector art).
+ *
+ * Most pieces are defined as a lathe profile: a list of [y, halfWidth] points (100x100 box,
+ * ground at y=95). Each profile segment is rendered as the visible faces of an octagonal
+ * prism/frustum, shaded by face orientation (light from the upper left) and by slope, with
+ * long faces split into triangular sub-facets. Ornaments (cross, crown, merlons, mitre slit)
+ * and the low-poly knight are hand-authored polygons. */
 (function (root) {
   'use strict';
   const SC = (root.SkinChess = root.SkinChess || {});
 
-  // ---- Geometry -----------------------------------------------------------
-  // Each part: [tag, attrs, role]. role: 'body' (filled + outlined), 'detail' (engraved line), 'dot' (detail fill)
-  const BASE = ['path', { d: 'M8.5 40.2C8.5 38.4 10 37 12 37H33C35 37 36.5 38.4 36.5 40.2V40.6C36.5 41.4 35.9 42 35.1 42H9.9C9.1 42 8.5 41.4 8.5 40.6Z' }, 'body'];
-  const RING = ['path', { d: 'M12.6 37C13.1 35.5 14.5 34.5 16.2 34.5H28.8C30.5 34.5 31.9 35.5 32.4 37Z' }, 'body'];
-  const disc = (y, half, h) =>
-    ['path', { d: `M${22.5 - half} ${y}C${22.5 - half} ${y - h * 0.4} ${22.5 - half * 0.6} ${y - h * 0.6} 22.5 ${y - h * 0.6}C${22.5 + half * 0.6} ${y - h * 0.6} ${22.5 + half} ${y - h * 0.4} ${22.5 + half} ${y}C${22.5 + half} ${y + h * 0.3} ${22.5 + half * 0.6} ${y + h * 0.4} 22.5 ${y + h * 0.4}C${22.5 - half * 0.6} ${y + h * 0.4} ${22.5 - half} ${y + h * 0.3} ${22.5 - half} ${y}Z` }, 'body'];
-  // Waisted (concave) stem from the base ring up to a collar.
-  const stem = (topY, topHalf, botHalf, botY) =>
-    ['path', { d: `M${22.5 - botHalf} ${botY}C${22.5 - botHalf + 2.2} ${botY - 3.6} ${22.5 - topHalf - 0.2} ${topY + 4} ${22.5 - topHalf} ${topY}H${22.5 + topHalf}C${22.5 + topHalf + 0.2} ${topY + 4} ${22.5 + botHalf - 2.2} ${botY - 3.6} ${22.5 + botHalf} ${botY}Z` }, 'body'];
-
-  const GEOMETRY = {
-    p: [
-      ['path', { d: 'M11 40.3C11 38.6 12.4 37.4 14.2 37.4H30.8C32.6 37.4 34 38.6 34 40.3V40.7C34 41.4 33.4 42 32.7 42H12.3C11.6 42 11 41.4 11 40.7Z' }, 'body'],
-      stem(24.6, 2.9, 7, 37.4),
-      disc(24.6, 6.4, 4.4),
-      ['circle', { cx: 22.5, cy: 16.4, r: 6.1 }, 'body'],
-    ],
-    r: [
-      BASE,
-      RING,
-      ['path', { d: 'M15 34.5C16 29.4 16.4 23.8 16.2 18.6H28.8C28.6 23.8 29 29.4 30 34.5Z' }, 'body'],
-      ['path', { d: 'M13.4 18.6C13.4 17.4 13.7 16.5 14.3 15.9L13.1 10.4C13 9.7 13.5 9 14.2 9H16.6C17.2 9 17.6 9.4 17.6 10V12.2H20.4V10C20.4 9.4 20.8 9 21.4 9H23.6C24.2 9 24.6 9.4 24.6 10V12.2H27.4V10C27.4 9.4 27.8 9 28.4 9H30.8C31.5 9 32 9.7 31.9 10.4L30.7 15.9C31.3 16.5 31.6 17.4 31.6 18.6Z' }, 'body'],
-      ['path', { d: 'M14.6 15.9H30.4M16.4 21.4H28.6' }, 'detail'],
-    ],
-    n: [
-      BASE,
-      RING,
-      ['path', { d: 'M14.5 34.5C14 30.5 15.2 27.6 18.2 25.4C16 25.9 13.4 26.3 11.6 25.6C9.6 24.8 9 22.9 9.9 21.1C11.6 17.8 14.3 14.4 17.6 11.9C17.9 10.2 18.6 8.6 19.8 7.4C20.4 8.6 20.9 9.6 21.6 10.3C22.4 8.9 23.6 7.9 25.1 7.5C25.2 9 25 10.2 24.6 11.1C30.2 12.8 33.6 18.4 33.1 25.6C32.9 29 31.9 32 30.6 34.5Z' }, 'body'],
-      ['path', { d: 'M25.4 11.6C29.4 14.4 31 19.4 30.4 25.8C30.1 29 29.2 31.8 28.2 34M18.2 25.4C19.6 24.4 20.6 23.2 21 21.8' }, 'detail'],
-      ['ellipse', { cx: 19.7, cy: 15.6, rx: 1.45, ry: 0.85, transform: 'rotate(-28 19.7 15.6)' }, 'dot'],
-      ['circle', { cx: 12.1, cy: 22.6, r: 0.75 }, 'dot'],
-    ],
-    b: [
-      BASE,
-      RING,
-      stem(25.2, 2.9, 6.5, 34.5),
-      disc(25.2, 7.1, 4.4),
-      ['path', { d: 'M22.5 7.6C26.8 10.4 29.6 14.4 29.6 18.4C29.6 21 27.8 23 22.5 23C17.2 23 15.4 21 15.4 18.4C15.4 14.4 18.2 10.4 22.5 7.6Z' }, 'body'],
-      ['circle', { cx: 22.5, cy: 5.7, r: 1.9 }, 'body'],
-      ['path', { d: 'M26.4 12.4C25.4 14.4 24 16 22 17.4' }, 'detail'],
-    ],
-    q: [
-      BASE,
-      RING,
-      stem(23.4, 3.3, 7, 34.5),
-      disc(23.6, 7.8, 4.4),
-      ['path', { d: 'M14 22C13.4 18.4 12.4 14.8 11.2 11.6C13.6 13.4 15.4 15.2 16.8 17C17.2 14.4 17.8 11.8 18.8 9.2C20.2 11.6 21.5 14 22.5 16.4C23.5 14 24.8 11.6 26.2 9.2C27.2 11.8 27.8 14.4 28.2 17C29.6 15.2 31.4 13.4 33.8 11.6C32.6 14.8 31.6 18.4 31 22C29 22.9 26.1 23.4 22.5 23.4C18.9 23.4 16 22.9 14 22Z' }, 'body'],
-      ['circle', { cx: 11, cy: 10.4, r: 1.6 }, 'body'],
-      ['circle', { cx: 18.8, cy: 7.9, r: 1.6 }, 'body'],
-      ['circle', { cx: 26.2, cy: 7.9, r: 1.6 }, 'body'],
-      ['circle', { cx: 34, cy: 10.4, r: 1.6 }, 'body'],
-      ['circle', { cx: 22.5, cy: 12.6, r: 1.3 }, 'dot'],
-      ['path', { d: 'M14.6 19.8C19.6 21 25.4 21 30.4 19.8' }, 'detail'],
-    ],
-    k: [
-      BASE,
-      RING,
-      stem(23.4, 3.3, 7, 34.5),
-      disc(23.6, 7.8, 4.4),
-      ['path', { d: 'M14 22C13 18.6 13.2 15.6 15.4 14.2C17.6 12.8 20.4 13.6 22.5 15.8C24.6 13.6 27.4 12.8 29.6 14.2C31.8 15.6 32 18.6 31 22C29 22.9 26.1 23.4 22.5 23.4C18.9 23.4 16 22.9 14 22Z' }, 'body'],
-      ['path', { d: 'M21.3 4.2C21.3 3.7 21.7 3.4 22.2 3.4H22.8C23.3 3.4 23.7 3.7 23.7 4.2V6.6H26C26.5 6.6 26.8 7 26.8 7.4V8.2C26.8 8.7 26.5 9 26 9H23.7V14.2H21.3V9H19C18.5 9 18.2 8.7 18.2 8.2V7.4C18.2 7 18.5 6.6 19 6.6H21.3Z' }, 'body'],
-      ['path', { d: 'M14.6 19.8C19.6 21 25.4 21 30.4 19.8' }, 'detail'],
-    ],
-  };
-
-  // Specular highlight placement per piece: [cx, cy, rx, ry, rotation]
-  const SHINE = {
-    p: [20.3, 14.2, 1.5, 2.6, -35],
-    r: [18.6, 24, 1.1, 5.2, 4],
-    n: [27.4, 17.6, 1.1, 4.4, -22],
-    b: [19.6, 14.4, 1.3, 3.6, 22],
-    q: [17.6, 17.6, 1, 2.6, -14],
-    k: [17.4, 17.6, 1.1, 2.4, -24],
-  };
-
-  // ---- Materials ----------------------------------------------------------
-  // fill: gradient stops (left→right cylindrical shading) or a single colour.
-  // sheen: strength of the top-down light overlay. shine: specular highlight strength.
-  // glow: neon blur radius. flat: skip lighting entirely.
-  const SETS = {
-    studio: {
-      name: 'Studio Matte',
-      w: { fill: ['#dcdde3', '#ffffff', '#f3f3f6', '#c9cbd3'], stroke: '#6b6e7a', detail: '#9a9daa', sw: 0.9, sheen: 0.35, shine: 0.55 },
-      b: { fill: ['#1c1e24', '#4a4e5a', '#2b2e36', '#141519'], stroke: '#0b0c0f', detail: '#5d6270', sw: 0.9, sheen: 0.22, shine: 0.35 },
-      accent: { w: '#ffffff', b: '#9aa6ff' },
+  // ---- Materials ------------------------------------------------------------
+  const MATERIALS = {
+    // White side: frosted crystal with a faint mint tint.
+    w: {
+      ramp: ['#76a196', '#a3cfc2', '#c9eadf', '#e5f7f0', '#fbfffd'],
+      outline: '#5b7c76',
+      edge: 'rgba(255,255,255,0.6)',
+      glint: '#ffffff',
+      accent: '#dcfaf1',
     },
-    aurora: {
-      name: 'Aurora Pastel',
-      w: { fill: ['#a8e6ff', '#fdfcff', '#f5d9ff', '#ffc4dc'], stroke: '#9b8ec4', detail: '#b9a8e0', sw: 0.9, sheen: 0.45, shine: 0.7 },
-      b: { fill: ['#2b1b5c', '#7b5cff', '#4a2c9a', '#1b0f3d'], stroke: '#150a30', detail: '#a993ff', sw: 0.9, sheen: 0.3, shine: 0.5 },
-      accent: { w: '#ffc4f0', b: '#8f7bff' },
-    },
-    ivory: {
-      name: 'Ivory & Ebony',
-      w: { fill: ['#d9cdb3', '#fffdf6', '#f1e8d4', '#c9bb9c'], stroke: '#5a4a36', detail: '#8a785e', sw: 1, sheen: 0.3, shine: 0.5 },
-      b: { fill: ['#1a1714', '#5a524a', '#2c2824', '#0d0b0a'], stroke: '#050403', detail: '#8a7f6c', sw: 1, sheen: 0.2, shine: 0.35 },
-      accent: { w: '#fff4d6', b: '#ffb347' },
-    },
-    neon: {
-      name: 'Neon Arcade',
-      w: { fill: 'rgba(20,255,240,0.14)', stroke: '#3ff8ff', detail: '#b8fdff', sw: 1.3, glow: 1.2, flat: true },
-      b: { fill: 'rgba(255,40,200,0.14)', stroke: '#ff4fd8', detail: '#ffc2f2', sw: 1.3, glow: 1.2, flat: true },
-      accent: { w: '#3ff8ff', b: '#ff4fd8' },
-    },
-    royal: {
-      name: 'Royal Gold',
-      w: { fill: ['#a5790a', '#fff3b0', '#e2b52a', '#7a5a00'], stroke: '#5a4100', detail: '#8a6a10', sw: 0.9, sheen: 0.3, shine: 0.8 },
-      b: { fill: ['#120c22', '#4b3a78', '#24193f', '#0a0614'], stroke: '#d8b440', detail: '#d8b440', sw: 0.9, sheen: 0.2, shine: 0.45 },
-      accent: { w: '#ffd24a', b: '#b48cff' },
-    },
-    glass: {
-      name: 'Crystal Glass',
-      w: { fill: ['rgba(255,255,255,0.35)', 'rgba(255,255,255,0.85)', 'rgba(230,240,255,0.55)', 'rgba(200,215,240,0.4)'], stroke: 'rgba(255,255,255,0.98)', detail: 'rgba(120,150,200,0.9)', sw: 1, sheen: 0.4, shine: 0.9 },
-      b: { fill: ['rgba(10,20,50,0.75)', 'rgba(80,110,180,0.7)', 'rgba(20,35,80,0.75)', 'rgba(5,10,30,0.8)'], stroke: 'rgba(150,190,255,0.95)', detail: 'rgba(170,200,255,0.9)', sw: 1, sheen: 0.3, shine: 0.8 },
-      accent: { w: '#e6f2ff', b: '#7fb0ff' },
-    },
-    elemental: {
-      name: 'Frost & Magma',
-      w: { fill: ['#6fb8e3', '#f2fdff', '#bfe9fb', '#4d97c8'], stroke: '#1d5f8a', detail: '#3a87b8', sw: 0.9, sheen: 0.35, shine: 0.8 },
-      b: { fill: ['#8a1500', '#ffcf4a', '#ff6a1f', '#6a0e00'], stroke: '#3a0800', detail: '#ffd27a', sw: 0.9, sheen: 0.25, shine: 0.5 },
-      accent: { w: '#9ee8ff', b: '#ff7b25' },
-    },
-    gems: {
-      name: 'Emerald & Ruby',
-      w: { fill: ['#0b7a45', '#b6ffd8', '#20c070', '#075a32'], stroke: '#04401f', detail: '#c8ffe0', sw: 0.9, sheen: 0.3, shine: 0.85 },
-      b: { fill: ['#6e001c', '#ff9fb2', '#d0103a', '#4a0012'], stroke: '#3a000e', detail: '#ffd0da', sw: 0.9, sheen: 0.3, shine: 0.85 },
-      accent: { w: '#3dffa0', b: '#ff3d6a' },
-    },
-    pixel: {
-      name: 'Pixel Classic',
-      pixel: true,
-      w: { ramp: ['#ffffff', '#e4eaf2', '#bcc7d8', '#8c9ab4', '#5f6b88'], outline: '#1c1a2c', sticker: '#ffffff', shadow: 'rgba(28,26,60,0.35)' },
-      b: { ramp: ['#8e9cc0', '#5d6888', '#414a66', '#2d3249', '#1d1f31'], outline: '#121120', sticker: '#ffffff', shadow: 'rgba(28,26,60,0.35)' },
-      accent: { w: '#e4eaf2', b: '#8e9cc0' },
-    },
-    pixelRoyal: {
-      name: 'Pixel Gold & Indigo',
-      pixel: true,
-      w: { ramp: ['#fff7d1', '#ffd45e', '#f6a535', '#c8652c', '#7d2f27'], outline: '#2a1418', sticker: '#ffffff', shadow: 'rgba(28,26,60,0.35)' },
-      b: { ramp: ['#94aef0', '#5c74d0', '#3c4ca4', '#283276', '#191c4c'], outline: '#100f2a', sticker: '#ffffff', shadow: 'rgba(28,26,60,0.35)' },
-      accent: { w: '#ffd45e', b: '#7f97ff' },
-    },
-    flat: {
-      name: 'Flat Minimal',
-      w: { fill: '#fafafa', stroke: '#3a3a3a', detail: '#9a9a9a', sw: 1, flat: true },
-      b: { fill: '#2f3136', stroke: '#141518', detail: '#8a8f99', sw: 1, flat: true },
-      accent: { w: '#ffffff', b: '#8ab4ff' },
+    // Black side: deep faceted emerald.
+    b: {
+      ramp: ['#03200f', '#08442a', '#11693c', '#249352', '#7fdc9e'],
+      outline: '#08291a',
+      edge: 'rgba(170,255,205,0.30)',
+      glint: '#d8ffe7',
+      accent: '#3ddc84',
     },
   };
 
-  function attrs(obj) {
-    return Object.keys(obj).map((k) => `${k}="${obj[k]}"`).join(' ');
+  const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  function shade(mat, L) {
+    L = Math.max(0, Math.min(1, L));
+    const r = mat.ramp;
+    const pos = L * (r.length - 1);
+    const i = Math.min(r.length - 2, Math.floor(pos));
+    const t = pos - i;
+    const a = hex(r[i]);
+    const b = hex(r[i + 1]);
+    return '#' + a.map((v, k) => Math.round(v + (b[k] - v) * t).toString(16).padStart(2, '0')).join('');
   }
 
-  function pieceSVG(setId, color, type) {
-    const set = SETS[setId] || SETS.studio;
-    const m = set[color];
-    if (set.pixel) return SC.pixelPieceSVG(setId, m, type);
-    const parts = GEOMETRY[type] || GEOMETRY.p;
-    const bodies = parts.filter((p) => p[2] === 'body');
-    const defs = [];
-    let fill = m.fill;
-    if (Array.isArray(m.fill)) {
-      const stops = m.fill
-        .map((c, i) => `<stop offset="${(i / (m.fill.length - 1)) * 100}%" stop-color="${c}"/>`)
-        .join('');
-      defs.push(`<linearGradient id="f" x1="0.15" y1="0" x2="0.85" y2="0.12" gradientUnits="objectBoundingBox">${stops}</linearGradient>`);
-      fill = 'url(#f)';
-    }
-    let out = '';
+  const f1 = (n) => Math.round(n * 10) / 10;
+  const pts = (arr) => arr.map(([x, y]) => `${f1(x)},${f1(y)}`).join(' ');
 
-    // Soft contact shadow under the base.
-    if (!m.flat) {
-      defs.push('<radialGradient id="cs"><stop offset="0" stop-color="#000" stop-opacity="0.32"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>');
-      out += '<ellipse cx="22.5" cy="42" rx="15.5" ry="2.2" fill="url(#cs)"/>';
-    }
+  // Visible face boundaries of a front-facing octagon (sin 22.5°, sin 67.5°) and face lightness.
+  const K = [-1, -0.924, -0.383, 0.383, 0.924, 1];
+  const FACE_L = [0.72, 0.86, 0.6, 0.38, 0.22];
 
-    let groupFilter = '';
-    if (m.glow) {
-      defs.push(
-        `<filter id="g" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="${m.glow}" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`
-      );
-      groupFilter = ' filter="url(#g)"';
-    }
-
-    const bodyMarkup = bodies
-      .map(([tag, a]) => `<${tag} ${attrs(a)} fill="${fill}" stroke="${m.stroke}" stroke-width="${m.sw}" stroke-linejoin="round"/>`)
-      .join('');
-
-    // Top-down studio light + bottom occlusion, clipped to the silhouette so overlaps don't stack.
-    let lighting = '';
-    if (!m.flat) {
-      const sheen = m.sheen == null ? 0.3 : m.sheen;
-      defs.push(`<clipPath id="c">${bodies.map(([tag, a]) => `<${tag} ${attrs(a)}/>`).join('')}</clipPath>`);
-      defs.push(
-        '<linearGradient id="v" x1="0" y1="0" x2="0" y2="1">' +
-          `<stop offset="0" stop-color="#fff" stop-opacity="${sheen}"/>` +
-          '<stop offset="0.45" stop-color="#fff" stop-opacity="0"/>' +
-          '<stop offset="0.8" stop-color="#000" stop-opacity="0"/>' +
-          `<stop offset="1" stop-color="#000" stop-opacity="${(sheen * 0.6).toFixed(2)}"/></linearGradient>`
-      );
-      lighting += '<rect x="0" y="0" width="45" height="45" fill="url(#v)" clip-path="url(#c)"/>';
-      if (m.shine) {
-        defs.push('<radialGradient id="s"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>');
-        const [cx, cy, rx, ry, rot] = SHINE[type];
-        lighting += `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" transform="rotate(${rot} ${cx} ${cy})" fill="url(#s)" opacity="${m.shine}" clip-path="url(#c)"/>`;
+  function lathe(mat, profile) {
+    const cx = 50;
+    let faces = '';
+    let edges = '';
+    let longest = null;
+    for (let s = 0; s < profile.length - 1; s++) {
+      const [y0, h0] = profile[s];
+      const [y1, h1] = profile[s + 1];
+      const dy = y1 - y0;
+      if (dy <= 0.05) continue;
+      const slope = Math.max(-0.3, Math.min(0.3, ((h1 - h0) / dy) * 0.4));
+      for (let f = 0; f < 5; f++) {
+        const q = [
+          [cx + K[f] * h0, y0],
+          [cx + K[f + 1] * h0, y0],
+          [cx + K[f + 1] * h1, y1],
+          [cx + K[f] * h1, y1],
+        ];
+        const L = FACE_L[f] + slope;
+        if (dy >= 4 && f >= 1 && f <= 3) {
+          // Split long faces into two triangles for a cut-gem look; alternate the diagonal.
+          const flip = (s + f) % 2 === 0;
+          const tA = flip ? [q[0], q[1], q[2]] : [q[0], q[1], q[3]];
+          const tB = flip ? [q[0], q[2], q[3]] : [q[1], q[2], q[3]];
+          faces += `<polygon points="${pts(tA)}" fill="${shade(mat, L + 0.1)}"/>`;
+          faces += `<polygon points="${pts(tB)}" fill="${shade(mat, L - 0.08)}"/>`;
+          edges += `M${pts(flip ? [q[0], q[2]] : [q[1], q[3]]).replace(' ', 'L')}`;
+        } else {
+          faces += `<polygon points="${pts(q)}" fill="${shade(mat, L)}"/>`;
+        }
       }
+      for (let f = 1; f < 5; f++) edges += `M${f1(cx + K[f] * h0)} ${f1(y0)}L${f1(cx + K[f] * h1)} ${f1(y1)}`;
+      edges += `M${f1(cx - h1)} ${f1(y1)}H${f1(cx + h1)}`;
+      if (!longest || dy > longest.dy) longest = { dy, y0, y1, h0, h1 };
     }
+    // Long glint along the left-front edge of the tallest segment.
+    let glint = '';
+    if (longest && longest.dy > 12) {
+      const x0 = cx - 0.383 * longest.h0 + 1.3;
+      const x1 = cx - 0.383 * longest.h1 + 1.3;
+      glint = `<line x1="${f1(x0)}" y1="${f1(longest.y0 + 3)}" x2="${f1(x1)}" y2="${f1(longest.y1 - 4)}" stroke="${mat.glint}" stroke-width="0.9" stroke-linecap="round" opacity="0.7"/>`;
+    }
+    const left = profile.map(([y, h]) => [cx - h, y]);
+    const right = profile.slice().reverse().map(([y, h]) => [cx + h, y]);
+    return {
+      body: faces + `<path d="${edges}" stroke="${mat.edge}" stroke-width="0.5" fill="none"/>` + glint,
+      outline: `<polygon points="${pts(left.concat(right))}"/>`,
+    };
+  }
 
-    const details = parts
-      .map(([tag, a, role]) => {
-        if (role === 'detail')
-          return `<${tag} ${attrs(a)} fill="none" stroke="${m.detail}" stroke-width="${(m.sw * 0.8).toFixed(2)}" stroke-linecap="round"/>`;
-        if (role === 'dot') return `<${tag} ${attrs(a)} fill="${m.detail}"/>`;
-        return '';
-      })
-      .join('');
+  /** Shade a flat polygon by the horizontal position of its centroid (left = lit). */
+  function flatFacet(mat, poly, bias) {
+    const cx = poly.reduce((a, p) => a + p[0], 0) / poly.length;
+    const L = 0.85 - ((cx - 30) / 40) * 0.6 + (bias || 0);
+    return `<polygon points="${pts(poly)}" fill="${shade(mat, L)}" stroke="${mat.edge}" stroke-width="0.4"/>`;
+  }
 
-    out += `<g${groupFilter}>${bodyMarkup}</g>${lighting}<g${groupFilter}>${details}</g>`;
+  // ---- Geometry -----------------------------------------------------------------
+  const BASE_TALL = [[71, 20.5], [73.5, 20.5], [74.5, 19], [75, 22.5], [80, 25], [86, 30.5], [91.5, 31], [95, 27]];
+  const BASE_MID = [[71, 19], [73.5, 19], [74.5, 17.5], [75, 21], [80, 23.5], [86, 29], [91.5, 29.5], [95, 26]];
+  // Double collar ring under the head.
+  const collar = (y, hw) => [[y, hw + 2.5], [y + 2.5, hw + 2.5], [y + 3.5, hw], [y + 4, hw + 3.5], [y + 6.5, hw + 3.5], [y + 8, hw - 1]];
+
+  const PROFILES = {
+    k: [[15, 7], [19, 17], [21, 18], [33, 12], ...collar(33, 12), [71, 17], ...BASE_TALL],
+    q: [[9, 2], [10.5, 4], [13, 4], [14.5, 2.5], [15, 5], [19, 11], [24, 15.5], [26.5, 18], [34, 12], ...collar(34, 12), [71, 17], ...BASE_TALL],
+    b: [[13, 2], [14.5, 3.5], [17, 3.5], [18.5, 2], [19, 4], [27, 11.5], [33, 13], [38, 10], ...collar(38, 10), [71, 16], ...BASE_MID],
+    r: [[17, 16], [25, 16], [27, 12.5], [29, 12], [82, 23], [83.5, 25.5], [88, 27.5], [92, 27.5], [95, 25]],
+    p: [[24, 8], [29, 13.5], [38.5, 6.5], [39.5, 8], [82, 19.5], [84, 22], [88.5, 23.5], [92, 23.5], [95, 21]],
+    n: [[66, 17.5], [66, 20.5], [68.5, 20.5], [69.5, 18], [70, 21], [72.5, 21], [73.5, 19], [74, 22.5], [80, 25], [86, 30.5], [91.5, 31], [95, 27]],
+  };
+
+  function ornaments(type, mat) {
+    let fill = '';
+    let outline = '';
+    let detail = '';
+    if (type === 'k') {
+      // Cross pattée: flared arms, lit left half / shaded right half.
+      const cross = [[47.5, 15.5], [47.8, 9.6], [42.6, 10.6], [42.6, 4.4], [47.8, 5.4], [46.8, 1.2], [53.2, 1.2], [52.2, 5.4], [57.4, 4.4], [57.4, 10.6], [52.2, 9.6], [52.5, 15.5]];
+      fill += `<polygon points="${pts(cross)}" fill="${shade(mat, 0.68)}"/>`;
+      fill += `<polygon points="50,1.2 53.2,1.2 52.2,5.4 57.4,4.4 57.4,10.6 52.2,9.6 52.5,15.5 50,15.5" fill="${shade(mat, 0.42)}"/>`;
+      outline += `<polygon points="${pts(cross)}"/>`;
+    } else if (type === 'q') {
+      // Five-point zigzag crown band in front of the dome.
+      const tipsX = [31.5, 40.5, 50, 59.5, 68.5];
+      const tipY = [14.5, 17.5, 18.5, 17.5, 14.5];
+      const valY = 24;
+      const band = [[32, 28.5]];
+      tipsX.forEach((x, i) => {
+        band.push([x, tipY[i]]);
+        if (i < tipsX.length - 1) band.push([(x + tipsX[i + 1]) / 2, valY]);
+      });
+      band.push([68, 28.5], [50, 30]);
+      fill += `<polygon points="${pts(band)}" fill="${shade(mat, 0.55)}"/>`;
+      for (let i = 0; i < tipsX.length; i++) {
+        const lx = i ? (tipsX[i - 1] + tipsX[i]) / 2 : 32;
+        const rx = i < tipsX.length - 1 ? (tipsX[i] + tipsX[i + 1]) / 2 : 68;
+        const ly = i ? valY : 28.5;
+        const ry = i < tipsX.length - 1 ? valY : 28.5;
+        fill += flatFacet(mat, [[lx, ly], [tipsX[i], tipY[i]], [tipsX[i], 28.8]], 0.1);
+        fill += flatFacet(mat, [[tipsX[i], tipY[i]], [rx, ry], [rx, 28.8], [tipsX[i], 28.8]], -0.08);
+      }
+      outline += `<polygon points="${pts(band)}"/>`;
+    } else if (type === 'r') {
+      // Merlons on top of the cap.
+      for (const [x0, x1] of [[34, 41.5], [46, 54], [58.5, 66]]) {
+        const m = [[x0, 17], [x0, 9.5], [x1, 9.5], [x1, 17]];
+        fill += flatFacet(mat, m, 0.05);
+        fill += `<polygon points="${pts([[x0, 9.5], [x1, 9.5], [x1 - 1.4, 11.4], [x0 + 1.4, 11.4]])}" fill="${shade(mat, 0.95)}"/>`;
+        outline += `<polygon points="${pts(m)}"/>`;
+      }
+    } else if (type === 'b') {
+      // Mitre slit, cut in from the upper right.
+      detail += `<polygon points="54.8,17.4 58.6,19.6 51.2,30.6 48.6,29.2" fill="${mat.outline}"/>`;
+    }
+    return { fill, outline, detail };
+  }
+
+  // Low-poly knight head (faces left): [polygon, lightness]
+  const KNIGHT_FACETS = [
+    [[[14, 32], [20, 27], [30, 30], [24, 38], [16, 40], [13, 36]], 0.86],
+    [[[20, 27], [36, 19], [30, 30]], 0.96],
+    [[[30, 30], [36, 19], [42, 24], [40, 36], [33, 44], [22, 42], [24, 38]], 0.7],
+    [[[36, 19], [42, 14], [45, 6], [49, 14], [42, 24]], 0.82],
+    [[[49, 14], [55, 7], [57, 16], [50, 22], [42, 24]], 0.58],
+    [[[40, 36], [42, 24], [50, 22], [52, 40], [40, 45]], 0.55],
+    [[[40, 45], [52, 40], [50, 60], [36, 52]], 0.66],
+    [[[36, 52], [50, 60], [46, 67], [31, 67], [31, 62]], 0.78],
+    [[[50, 22], [57, 16], [62, 30], [60, 50], [50, 60], [52, 40]], 0.44],
+    [[[57, 16], [66, 22], [64, 36], [62, 30]], 0.36],
+    [[[66, 22], [72, 32], [74, 46], [68, 50], [64, 36]], 0.22],
+    [[[62, 30], [64, 36], [68, 50], [66, 64], [60, 50]], 0.3],
+    [[[68, 50], [74, 46], [72, 62], [69, 67], [64, 67], [66, 64]], 0.14],
+    [[[50, 60], [60, 50], [66, 64], [64, 67], [46, 67]], 0.4],
+  ];
+  const KNIGHT_OUTLINE = [[31, 67], [31, 62], [36, 52], [40, 45], [33, 44], [22, 42], [16, 40], [13, 36], [14, 32], [20, 27], [36, 19], [42, 14], [45, 6], [49, 14], [55, 7], [57, 16], [66, 22], [72, 32], [74, 46], [72, 62], [69, 67]];
+
+  function knight(mat) {
+    let fill = '';
+    for (const [poly, L] of KNIGHT_FACETS) fill += `<polygon points="${pts(poly)}" fill="${shade(mat, L)}" stroke="${mat.edge}" stroke-width="0.5"/>`;
+    const detail =
+      `<polygon points="29.5,26.4 34,23.6 37.4,24.8 33.2,27.4" fill="${mat.outline}"/>` +
+      `<polygon points="16.2,34.6 18.6,34 18,36" fill="${mat.outline}" opacity="0.8"/>` +
+      `<line x1="22" y1="28.6" x2="34.6" y2="21" stroke="${mat.glint}" stroke-width="0.9" stroke-linecap="round" opacity="0.75"/>`;
+    return { fill, outline: `<polygon points="${pts(KNIGHT_OUTLINE)}"/>`, detail };
+  }
+
+  // Sparkle star positions per piece type: [x, y, radius]
+  const SPARKLE = { k: [41, 23, 2.6], q: [41, 21.5, 2.2], b: [44, 22, 2.4], r: [41, 32, 2.6], p: [46, 28, 2.2], n: [27, 31, 2.4] };
+
+  function sparkle(mat, [x, y, r]) {
+    const s = r * 0.22;
+    return `<path d="M${x} ${y - r}L${x + s} ${y - s}L${x + r} ${y}L${x + s} ${y + s}L${x} ${y + r}L${x - s} ${y + s}L${x - r} ${y}L${x - s} ${y - s}Z" fill="${mat.glint}" opacity="0.9"/>`;
+  }
+
+  function pieceSVG(color, type) {
+    const mat = MATERIALS[color] || MATERIALS.w;
+    const base = lathe(mat, PROFILES[type] || PROFILES.p);
+    const o = type === 'n' ? knight(mat) : ornaments(type, mat);
+    const stroke = (inner) => `<g fill="none" stroke="${mat.outline}" stroke-width="1.7" stroke-linejoin="round">${inner}</g>`;
     return (
-      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45">` +
-      (defs.length ? `<defs>${defs.join('')}</defs>` : '') +
-      out +
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">` +
+      '<ellipse cx="50" cy="95.5" rx="30" ry="2.8" fill="#000" opacity="0.16"/>' +
+      base.body +
+      stroke(base.outline) +
+      o.fill +
+      stroke(o.outline) +
+      o.detail +
+      sparkle(mat, SPARKLE[type]) +
       `</svg>`
     );
   }
 
-  SC.PIECE_SETS = SETS;
   SC.PIECE_TYPES = ['p', 'n', 'b', 'r', 'q', 'k'];
+  SC.SET_NAME = 'Emerald & Crystal';
   SC.pieceSVG = pieceSVG;
-  SC.pieceAccent = function (setId, color) {
-    const set = SETS[setId] || SETS.studio;
-    return set.accent[color];
-  };
+  SC.pieceAccent = (color) => (MATERIALS[color] || MATERIALS.w).accent;
 })(typeof window !== 'undefined' ? window : globalThis);

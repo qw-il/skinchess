@@ -61,23 +61,19 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await sleep(600);
   await popup.screenshot({ path: path.join(OUT, '5-popup-pieces.png'), fullPage: true });
   // Change settings in the popup and confirm the chess.com tab updates live.
-  await popup.click('.tab[data-tab="board"]');
-  await popup.click('#boardGrid .card[data-value="neon"]');
-  await popup.click('.tab[data-tab="pieces"]');
-  await popup.click('#pieceGrid .card[data-value="neon"]');
   await popup.click('.tab[data-tab="effects"]');
   await popup.selectOption('#captureEffect', 'lightning');
   await sleep(150);
   await popup.screenshot({ path: path.join(OUT, '6-popup-effects.png'), fullPage: true });
-  await popup.click('.tab[data-tab="board"]');
-  await popup.screenshot({ path: path.join(OUT, '7-popup-board.png'), fullPage: true });
+  await popup.click('.tab[data-tab="style"]');
+  await popup.screenshot({ path: path.join(OUT, '7-popup-style.png'), fullPage: true });
   await sleep(500);
   await page.bringToFront();
   await page.evaluate(() => setFen('rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR'));
   await sleep(500);
   await page.evaluate(() => move('54', '45'));
   await sleep(150);
-  await page.screenshot({ path: path.join(OUT, '8-live-neon-lightning.png') });
+  await page.screenshot({ path: path.join(OUT, '8-live-lightning.png') });
 
   // Exercise every effect + piece set + board in the popup preview and watch for errors.
   await popup.click('.tab[data-tab="effects"]');
@@ -92,12 +88,10 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await sleep(900);
     await popup.screenshot({ path: path.join(OUT, `fx-end-${v}.png`), clip: { x: 0, y: 50, width: 360, height: 300 } });
   }
-  await popup.click('.tab[data-tab="pieces"]');
-  await popup.selectOption('#pieceAura', 'pulse');
-  for (const id of ['royal', 'glass', 'elemental', 'gems', 'flat', 'pixelRoyal', 'pixel']) await popup.click(`#pieceGrid .card[data-value="${id}"]`);
-  await popup.click('.tab[data-tab="board"]');
-  for (const id of ['marble', 'obsidian', 'ocean', 'sakura', 'ice', 'custom', 'walnut', 'pixel']) await popup.click(`#boardGrid .card[data-value="${id}"]`);
-  await popup.click('.tab[data-tab="pieces"]');
+  await popup.click('.tab[data-tab="style"]');
+  await popup.selectOption('#pieceAura', 'glow');
+  await popup.click('#boardFrame');
+  await popup.click('#boardFrame');
   await popup.click('#demoBtn');
   await sleep(4000);
   await popup.screenshot({ path: path.join(OUT, '9-popup-demo.png') });

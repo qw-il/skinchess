@@ -5,12 +5,9 @@
 
   SC.DEFAULTS = Object.freeze({
     enabled: true,
-    pieceSet: 'studio',
-    boardTheme: 'walnut',
-    customLight: '#e8dcc4',
-    customDark: '#7a5a3c',
+    boardFrame: true,
     showCoordinates: true,
-    highlightStyle: 'theme', // 'theme' | 'default'
+    highlightStyle: 'theme', // 'theme' (gold) | 'default'
     pieceAura: 'shadow', // 'none' | 'shadow' | 'glow' | 'pulse'
     moveEffect: 'ripple', // 'none' | 'ripple' | 'sparkle' | 'comet' | 'dust'
     captureEffect: 'explosion', // 'none' | 'explosion' | 'shatter' | 'lightning' | 'vortex'

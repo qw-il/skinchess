@@ -1,16 +1,15 @@
 # SkinChess
 
-A browser extension that re-skins **chess.com** with custom piece sets and board themes, and adds animations: move effects, capture effects and game-over celebrations.
+A browser extension that re-skins **chess.com** with a faceted **Emerald & Crystal** piece set on a **Faceted Slate** board, and adds animations: move effects, capture effects and game-over celebrations.
 
-All artwork is original and generated procedurally as SVG at runtime, so the extension ships no image assets apart from its icon. Pieces share a modern, curved silhouette with studio lighting (top-down sheen, specular highlight, soft contact shadow) and differ only in material.
+All artwork is original vector art, generated as SVG at runtime. The extension ships no image assets apart from its icon.
 
 ## Features
 
-**Piece sets (11):** Studio Matte, Aurora Pastel, Pixel Classic, Pixel Gold & Indigo, Ivory & Ebony, Neon Arcade, Royal Gold, Crystal Glass, Frost & Magma, Emerald & Ruby, Flat Minimal
-**Piece aura:** none, drop shadow, glow, pulsing glow
+**Emerald & Crystal pieces:** cut-gem pieces in deep emerald (black) and frosted crystal (white). Most pieces are built from a profile rendered as 8-sided facets, lit from the upper left, with triangular sub-facets, edge highlights and a sparkle. The knight is a hand-built low-poly head.
+**Piece aura:** none, soft shadow, gem glow, pulsing glow
 
-**Board themes (12):** Walnut, Pixel Slate, Maple, Marble, Obsidian, Ocean, Forest, Sakura, Midnight, Glacier, Neon Grid, plus a **Custom** theme with your own colours.
-Coordinates and move highlights recolour to match the theme.
+**Faceted Slate board:** near-white light squares, slate dark squares with an engraved faceted pattern, gold move highlights, tan coordinates and an optional champagne-gold frame.
 
 **Animations**
 | Event | Options |
@@ -41,9 +40,8 @@ Chrome shows a harmless "Unrecognized manifest key `browser_specific_settings`" 
 ```
 manifest.json            MV3 manifest; the content script runs on chess.com at document_start
 src/core/settings.js     defaults + chrome.storage.sync helpers
-src/core/pieces.js       piece silhouettes (45×45 SVG) × material styles → SVG per piece
-src/core/pixelpieces.js  pixel-art sprites: hand-drawn masks → auto shading, outline, sticker border, shadow
-src/core/boards.js       8×8 SVG boards with feTurbulence textures (wood, marble, ice, grid…)
+src/core/pieces.js       faceted piece generator (lathe profiles → octagonal facets) + materials
+src/core/boards.js       the Faceted Slate board SVG + theme colours
 src/core/styles.js       builds the CSS that overrides chess.com's .piece.wp / board backgrounds
 src/core/watcher.js      MutationObserver on <wc-chess-board>; diffs `.piece.wX.square-FR`
                          classes into move events (handles captures, castling, en passant,

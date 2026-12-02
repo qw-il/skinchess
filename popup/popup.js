@@ -65,69 +65,24 @@
   }
 
   // ---- Builders ---------------------------------------------------------------
-  function pieceImg(set, code) {
-    const img = document.createElement('img');
-    img.src = SC.svgDataUri(SC.pieceSVG(set, code[0], code[1]));
-    img.alt = '';
-    return img;
-  }
-
-  function buildPieceGrid() {
-    const grid = $('pieceGrid');
-    grid.textContent = '';
-    for (const [id, set] of Object.entries(SC.PIECE_SETS)) {
-      const card = document.createElement('div');
-      card.className = 'card';
-      card.dataset.value = id;
-      card.title = set.name;
-      const row = document.createElement('div');
-      row.className = 'piece-row';
-      ['wk', 'wn', 'wp', 'bq', 'bb', 'bp'].forEach((c) => row.appendChild(pieceImg(id, c)));
-      const name = document.createElement('div');
-      name.className = 'name';
-      name.textContent = set.name;
-      card.append(row, name);
-      card.addEventListener('click', () => save({ pieceSet: id }));
-      grid.appendChild(card);
-    }
-  }
-
-  function buildBoardGrid() {
-    const grid = $('boardGrid');
-    grid.textContent = '';
-    for (const [id, theme] of Object.entries(SC.BOARD_THEMES)) {
-      const card = document.createElement('div');
-      card.className = 'card';
-      card.dataset.value = id;
-      card.title = theme.name;
-      const img = document.createElement('img');
-      img.className = 'board-thumb';
-      img.alt = '';
-      const name = document.createElement('div');
-      name.className = 'name';
-      name.textContent = theme.name;
-      card.append(img, name);
-      card.addEventListener('click', () => save({ boardTheme: id }));
-      grid.appendChild(card);
+  function buildShowcase() {
+    for (const [id, color] of [['showcaseBlack', 'b'], ['showcaseWhite', 'w']]) {
+      for (const type of ['k', 'q', 'b', 'n', 'r', 'p']) {
+        const img = document.createElement('img');
+        img.src = SC.svgDataUri(SC.pieceSVG(color, type));
+        img.alt = '';
+        $(id).appendChild(img);
+      }
     }
   }
 
   function render() {
     $('enabled').checked = settings.enabled;
     document.body.classList.toggle('off', !settings.enabled);
-    for (const c of $('pieceGrid').children) c.classList.toggle('selected', c.dataset.value === settings.pieceSet);
-    for (const c of $('boardGrid').children) {
-      c.classList.toggle('selected', c.dataset.value === settings.boardTheme);
-      const img = c.querySelector('img');
-      const src = SC.svgDataUri(SC.boardSVG(c.dataset.value, settings));
-      if (img.getAttribute('src') !== src) img.src = src;
-    }
-    $('customColors').classList.toggle('disabled', settings.boardTheme !== 'custom');
-    for (const id of ['pieceAura', 'highlightStyle', 'moveEffect', 'captureEffect', 'gameOverEffect', 'customLight', 'customDark', 'intensity']) {
+    for (const id of ['pieceAura', 'highlightStyle', 'moveEffect', 'captureEffect', 'gameOverEffect', 'intensity']) {
       if (document.activeElement !== $(id)) $(id).value = settings[id];
     }
-    $('showCoordinates').checked = settings.showCoordinates;
-    $('landingBounce').checked = settings.landingBounce;
+    for (const id of ['showCoordinates', 'landingBounce', 'boardFrame']) $(id).checked = settings[id];
     $('intensityOut').textContent = `${Math.round(settings.intensity * 100)}%`;
   }
 
@@ -146,14 +101,11 @@
         if (e.target.dataset.preview) preview(e.target.dataset.preview);
       });
     }
-    for (const id of ['showCoordinates', 'landingBounce']) {
+    for (const id of ['showCoordinates', 'landingBounce', 'boardFrame']) {
       $(id).addEventListener('change', (e) => {
         save({ [id]: e.target.checked });
         if (e.target.dataset.preview) preview(e.target.dataset.preview);
       });
-    }
-    for (const id of ['customLight', 'customDark']) {
-      $(id).addEventListener('input', (e) => save({ [id]: e.target.value, boardTheme: 'custom' }));
     }
     $('intensity').addEventListener('input', (e) => save({ intensity: parseFloat(e.target.value) }));
     $('intensity').addEventListener('change', () => preview('capture'));
@@ -166,8 +118,7 @@
     });
   }
 
-  buildPieceGrid();
-  buildBoardGrid();
+  buildShowcase();
   wire();
   SC.loadSettings().then((s) => {
     settings = s;

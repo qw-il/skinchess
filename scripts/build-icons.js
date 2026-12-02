@@ -7,9 +7,9 @@ require('../src/core/pieces.js');
 const SC = globalThis.SkinChess;
 const { chromium } = require('playwright');
 
-const knight = SC.pieceSVG('neon', 'w', 'n').replace('<svg ', '<svg x="10" y="8" width="108" height="108" ');
+const knight = SC.pieceSVG('b', 'n').replace('<svg ', '<svg x="8" y="6" width="112" height="112" ');
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#1a1040"/></linearGradient></defs>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2f4f2"/><stop offset="1" stop-color="#b9c2bf"/></linearGradient></defs>
 <rect width="128" height="128" rx="28" fill="url(#bg)"/>
 <path d="M0 64h64v64H28a28 28 0 0 1-28-28z M64 0h36a28 28 0 0 1 28 28v36H64z" fill="#ffffff" opacity="0.08"/>
 ${knight}</svg>`;
