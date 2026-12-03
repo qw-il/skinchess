@@ -77,13 +77,13 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
   // Exercise every effect + piece set + board in the popup preview and watch for errors.
   await popup.click('.tab[data-tab="effects"]');
-  for (const v of ['ripple', 'sparkle', 'comet', 'dust']) { await popup.selectOption('#moveEffect', v); await sleep(250); }
-  for (const v of ['explosion', 'shatter', 'lightning', 'vortex']) {
+  for (const v of ['ripple', 'sparkle', 'comet', 'dust', 'facet', 'stardust', 'goldleaf', 'petal', 'rays', 'theme']) { await popup.selectOption('#moveEffect', v); await sleep(250); }
+  for (const v of ['explosion', 'shatter', 'lightning', 'vortex', 'stoneshatter', 'gemburst', 'supernova', 'kintsugi', 'splinter', 'petals', 'sunburst', 'theme']) {
     await popup.selectOption('#captureEffect', v);
     await sleep(300);
     await popup.screenshot({ path: path.join(OUT, `fx-capture-${v}.png`), clip: { x: 0, y: 50, width: 360, height: 300 } });
   }
-  for (const v of ['confetti', 'fireworks']) {
+  for (const v of ['confetti', 'fireworks', 'gemrain', 'shootingstars', 'goldrain', 'petalshower', 'champagne', 'theme']) {
     await popup.selectOption('#gameOverEffect', v);
     await sleep(900);
     await popup.screenshot({ path: path.join(OUT, `fx-end-${v}.png`), clip: { x: 0, y: 50, width: 360, height: 300 } });

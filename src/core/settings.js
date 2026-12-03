@@ -9,10 +9,11 @@
     boardFrame: true,
     showCoordinates: true,
     highlightStyle: 'theme', // 'theme' (gold) | 'default'
-    moveEffect: 'ripple', // 'none' | 'ripple' | 'sparkle' | 'comet' | 'dust'
-    captureEffect: 'explosion', // 'none' | 'explosion' | 'shatter' | 'lightning' | 'vortex'
+    // Effects: 'theme' plays the board theme's signature effect (see SC.themeSignature); others are fixed picks.
+    moveEffect: 'theme', // 'none' | 'theme' | 'ripple' | 'sparkle' | 'comet' | 'dust' | 'facet' | 'stardust' | 'goldleaf' | 'petal' | 'rays'
+    captureEffect: 'theme', // 'none' | 'theme' | 'explosion' | 'shatter' | 'lightning' | 'vortex' | 'stoneshatter' | 'gemburst' | 'supernova' | 'kintsugi' | 'splinter' | 'petals' | 'sunburst'
     landingBounce: true,
-    gameOverEffect: 'confetti', // 'none' | 'confetti' | 'fireworks'
+    gameOverEffect: 'theme', // 'none' | 'theme' | 'confetti' | 'fireworks' | 'gemrain' | 'shootingstars' | 'goldrain' | 'petalshower' | 'champagne'
     intensity: 1, // 0.25 .. 2
   });
 

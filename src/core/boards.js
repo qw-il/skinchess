@@ -117,8 +117,80 @@
     );
   }
 
+  // ---- Effect palettes + signature effects -----------------------------------
+  function hex(c) {
+    const m = /^#?([0-9a-f]{6})$/i.exec(c);
+    const v = m ? parseInt(m[1], 16) : 0xffffff;
+    return [(v >> 16) & 255, (v >> 8) & 255, v & 255];
+  }
+  // Mix two hex colours (t = 0 -> a, 1 -> b); returns '#rrggbb'.
+  function mix(a, b, t) {
+    const A = hex(a);
+    const B = hex(b);
+    return '#' + A.map((x, i) => Math.round(x + (B[i] - x) * t).toString(16).padStart(2, '0')).join('');
+  }
+  function rgba(c, a) {
+    return `rgba(${hex(c).join(',')},${a})`;
+  }
+
+  // Every effect draws from these colours, derived from the theme's stone + metal (themes can override parts via `fx`).
+  const palCache = new Map();
+  function palette(id) {
+    const t = theme(id);
+    const key = t.name;
+    if (palCache.has(key)) return palCache.get(key);
+    const metal = t.frame;
+    const metalHi = mix(metal, '#ffffff', 0.55);
+    const stone = [t.dark[0], t.dark[1]];
+    const p = Object.assign(
+      {
+        metal,
+        metalHi,
+        metalDeep: t.frameDark,
+        light: t.light,
+        stone,
+        accent: t.accent,
+        spark: [metalHi, metal, t.accent.w, mix(metal, '#ffffff', 0.85)],
+        confetti: [metal, metalHi, t.accent.w, t.accent.b, t.light, mix(stone[0], '#ffffff', 0.15)],
+        fireworks: [t.accent.w, t.accent.b, metal, metalHi],
+        smoke: rgba(mix(stone[1], '#000000', 0.2), 0.5),
+        dust: mix(t.light, metal, 0.35),
+        gems: [stone[0], stone[1], mix(stone[0], '#ffffff', 0.25), t.accent.b],
+        wood: [t.light, mix(t.light, stone[1], 0.5), stone[1]],
+        petals: [t.accent.b, t.accent.w, mix(t.accent.b, '#ffffff', 0.4)],
+        stars: [metalHi, t.accent.w, t.accent.b],
+      },
+      t.fx || {}
+    );
+    palCache.set(key, p);
+    return p;
+  }
+
+  // Signature move / capture / game-over effects used when an effect is set to "Match theme".
+  const SIGNATURES = {
+    slate: { move: 'facet', capture: 'stoneshatter', end: 'confetti' },
+    onyx: { move: 'facet', capture: 'stoneshatter', end: 'petalshower' },
+    jade: { move: 'facet', capture: 'gemburst', end: 'gemrain' },
+    midnight: { move: 'stardust', capture: 'stoneshatter', end: 'shootingstars' },
+    lagoon: { move: 'ripple', capture: 'stoneshatter', end: 'confetti' },
+    sandstone: { move: 'dust', capture: 'stoneshatter', end: 'goldrain' },
+    amethyst: { move: 'sparkle', capture: 'gemburst', end: 'fireworks' },
+    obsidian: { move: 'comet', capture: 'explosion', end: 'fireworks' },
+    ivory: { move: 'facet', capture: 'stoneshatter', end: 'champagne' },
+    malachite: { move: 'facet', capture: 'gemburst', end: 'gemrain' },
+    lapis: { move: 'stardust', capture: 'supernova', end: 'shootingstars' },
+    lacquer: { move: 'goldleaf', capture: 'kintsugi', end: 'goldrain' },
+    burl: { move: 'dust', capture: 'splinter', end: 'fireworks' },
+    blush: { move: 'petal', capture: 'petals', end: 'petalshower' },
+    deco: { move: 'rays', capture: 'sunburst', end: 'champagne' },
+  };
+  const DEFAULT_SIG = { move: 'ripple', capture: 'explosion', end: 'confetti' };
+
   SC.BOARD_THEMES = THEMES;
   SC.boardTheme = theme;
   SC.boardSVG = boardSVG;
   SC.accentFor = (color, id) => theme(id).accent[color] || theme(id).accent.w;
+  SC.themePalette = palette;
+  SC.themeSignature = (id) => SIGNATURES[id] || DEFAULT_SIG;
+  SC.mixColor = mix;
 })(typeof window !== 'undefined' ? window : globalThis);

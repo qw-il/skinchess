@@ -352,31 +352,37 @@
     name: 'Malachite & Calacatta', render: malachite, frameSVG: FRAMES.walnut,
     light: '#f5f0e6', dark: ['#2a7556', '#174a37'], frame: '#d8b66e', frameDark: '#6e3b22',
     coordOnLight: '#8a6f3c', coordOnDark: '#e9d39a', accent: { w: '#f3dc9c', b: '#6fe0a8' },
+    fx: { gems: ['#1f6b4c', '#2f8a63', '#4fb488', '#0f3d2b', '#8fe0bb'] },
   }, common('rgba(214,180,96,0.45)', 'rgba(222,190,110,0.95)')));
   add('lapis', Object.assign({
     name: 'Celestial Lapis & Pearl', render: lapis, frameSVG: FRAMES.lapis,
     light: '#eceef3', dark: ['#223577', '#223577'], frame: '#d9b968', frameDark: '#172456',
     coordOnLight: '#3a4a86', coordOnDark: '#e9d39a', accent: { w: '#f4e3ad', b: '#9fb8ff' },
+    fx: { stars: ['#f4e3ad', '#ffffff', '#c9d6ff', '#d9b968'], gems: ['#223577', '#2e4596', '#4d68c4', '#f4e3ad'] },
   }, common('rgba(222,192,110,0.42)', 'rgba(230,200,120,0.95)')));
   add('lacquer', Object.assign({
     name: 'Black Lacquer & Gold', render: lacquer, frameSVG: FRAMES.lacquer,
     light: '#efe2c2', dark: ['#1a1a1b', '#0b0b0c'], frame: '#d6b25e', frameDark: '#0a0a0b',
     coordOnLight: '#6e5a2e', coordOnDark: '#d6b25e', accent: { w: '#ffe7a6', b: '#e0b04f' },
+    fx: { confetti: ['#d6b25e', '#f2d58a', '#fff0c4', '#a8862f', '#1a1a1b'] },
   }, common('rgba(214,178,94,0.45)', 'rgba(224,188,104,0.95)')));
   add('burl', Object.assign({
     name: 'Burl Wood & Brass', render: burl, frameSVG: FRAMES.burl,
     light: '#d99b52', dark: ['#5a2a17', '#5a2a17'], frame: '#c9a14f', frameDark: '#2f1a0f',
     coordOnLight: '#4a2410', coordOnDark: '#f0d58c', accent: { w: '#ffd890', b: '#ffb070' },
+    fx: { wood: ['#d99b52', '#b8742f', '#8a4a22', '#5a2a17', '#e8b673'], fireworks: ['#ffd890', '#ffb070', '#c9a14f', '#ffe9b8'] },
   }, common('rgba(240,213,140,0.45)', 'rgba(240,213,140,0.95)')));
   add('blush', Object.assign({
     name: 'Blush Alabaster & Rose Gold', render: blush, frameSVG: FRAMES.blush,
     light: '#f4e0da', dark: ['#56565c', '#56565c'], frame: '#c99383', frameDark: '#ead2ca',
     coordOnLight: '#9a6a5e', coordOnDark: '#f3d6cc', accent: { w: '#ffd9cc', b: '#f2a7b8' },
+    fx: { petals: ['#e88fa3', '#f2a7b8', '#d8707f', '#f6c9cf', '#c99383'], confetti: ['#c99383', '#f2a7b8', '#ffe3dc', '#f4e0da', '#e8b0a2'] },
   }, common('rgba(214,150,130,0.42)', 'rgba(222,165,145,0.95)')));
   add('deco', Object.assign({
     name: 'Art Deco Noir & Champagne', render: deco, frameSVG: FRAMES.deco,
     light: '#f0e5cc', dark: ['#121212', '#121212'], frame: '#d4b673', frameDark: '#0d0d0d',
     coordOnLight: '#7a6538', coordOnDark: '#d4b673', accent: { w: '#fbe7b5', b: '#e7c77e' },
+    fx: { confetti: ['#d4b673', '#fbe7b5', '#f0e5cc', '#121212', '#e7c77e'] },
   }, common('rgba(212,182,115,0.45)', 'rgba(222,192,125,0.95)')));
 
   /** Board + frame in one SVG (for thumbnails). */

@@ -82,7 +82,11 @@
     name.className = 'name';
     name.textContent = t.name;
     card.append(img, name);
-    card.addEventListener('click', () => save({ boardTheme: id }));
+    card.addEventListener('click', () => {
+      save({ boardTheme: id });
+      // Show off the theme's own effects when they follow the theme.
+      if (settings.captureEffect === 'theme') preview('capture');
+    });
     return card;
   }
 

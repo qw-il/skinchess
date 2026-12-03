@@ -77,6 +77,10 @@
       if (rect.width < 40) return;
       const color = ev.color;
       const accent = SC.accentFor(color, s.boardTheme);
+      const sig = SC.themeSignature(s.boardTheme);
+      const pickFx = (set, v, key) => (v === 'theme' ? set[sig[key]] : v !== 'none' && set[v]);
+      const captureFx = pickFx(SC.CAPTURE_FX, s.captureEffect, 'capture');
+      const moveFx = pickFx(SC.MOVE_FX, s.moveEffect, 'move');
       const ctx = {
         board,
         to: SC.squareGeom(board, ev.to),
@@ -84,16 +88,17 @@
         color,
         accent,
         intensity: s.intensity,
+        palette: SC.themePalette(s.boardTheme),
       };
-      if (ev.captured && s.captureEffect !== 'none' && SC.CAPTURE_FX[s.captureEffect]) {
+      if (ev.captured && captureFx) {
         const capColor = ev.captured[0];
-        SC.CAPTURE_FX[s.captureEffect](this.engine, Object.assign({}, ctx, {
+        captureFx(this.engine, Object.assign({}, ctx, {
           to: SC.squareGeom(board, ev.capturedAt),
           capturedColor: capColor,
           capturedAccent: SC.accentFor(capColor, s.boardTheme),
         }));
-      } else if (s.moveEffect !== 'none' && SC.MOVE_FX[s.moveEffect]) {
-        SC.MOVE_FX[s.moveEffect](this.engine, ctx);
+      } else if (moveFx) {
+        moveFx(this.engine, ctx);
       }
       if (s.landingBounce && ev.element && ev.element.animate) {
         try {
@@ -111,8 +116,9 @@
       if (!this._ok()) return;
       const s = this.settings;
       board = board || this.mainBoard();
-      if (!board || s.gameOverEffect === 'none' || !SC.END_FX[s.gameOverEffect]) return;
-      SC.END_FX[s.gameOverEffect](this.engine, { board, intensity: s.intensity });
+      const v = s.gameOverEffect === 'theme' ? SC.themeSignature(s.boardTheme).end : s.gameOverEffect;
+      if (!board || v === 'none' || !SC.END_FX[v]) return;
+      SC.END_FX[v](this.engine, { board, intensity: s.intensity, palette: SC.themePalette(s.boardTheme) });
     }
   }
 

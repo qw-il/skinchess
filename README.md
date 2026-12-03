@@ -33,12 +33,27 @@ The boards are original vector art, generated as SVG at runtime.
 
 The frame can be switched off, and highlights can follow the frame colour or use chess.com's default.
 
-**Animations**
+**Animations** are drawn in the current theme's own colours (its stone, metal and accents), so gold-framed boards spark gold, copper ones copper, and so on.
+
+Each effect defaults to **Match theme**, which plays the theme's signature animation:
+
+| Theme | Move | Capture | Game over |
+|---|---|---|---|
+| Malachite & Calacatta | Facet glint | Gem burst (green gems, gold edges) | Gem rain |
+| Celestial Lapis & Pearl | Constellation | Supernova (stars joined into a constellation) | Shooting stars |
+| Black Lacquer & Gold | Gold leaf | Kintsugi (gold seams crack out from the square) | Gold leaf rain |
+| Burl Wood & Brass | Dust landing | Wood splinters + brass sparks | Fireworks |
+| Blush Alabaster & Rose Gold | Petals | Petal burst | Petal shower |
+| Art Deco Noir & Champagne | Deco rays | Sunburst | Champagne bubbles |
+| Faceted Stone themes | Facet glint (or a close variant) | Stone shatter in the board's stone + metal | varies per theme |
+
+Any effect can also be picked by hand:
+
 | Event | Options |
 |---|---|
-| Move | Ripple, Sparkle burst, Comet trail, Dust landing, plus an optional landing "bounce" on the moved piece |
-| Capture | Explosion, Shatter, Lightning strike, Vortex |
-| Game over | Confetti, Fireworks |
+| Move | Ripple, Sparkle burst, Comet trail, Dust landing, Facet glint, Constellation, Gold leaf, Petals, Deco rays, plus an optional landing "bounce" on the moved piece |
+| Capture | Explosion, Shatter, Lightning strike, Vortex, Stone shatter, Gem burst, Supernova, Kintsugi cracks, Wood splinters, Petal burst, Sunburst |
+| Game over | Confetti, Fireworks, Gem rain, Shooting stars, Gold leaf rain, Petal shower, Champagne |
 
 An intensity slider scales particle counts from 25% to 200%.
 
@@ -62,7 +77,8 @@ Chrome shows a harmless "Unrecognized manifest key `browser_specific_settings`" 
 ```
 manifest.json            MV3 manifest; the content script runs on chess.com at document_start
 src/core/settings.js     defaults + chrome.storage.sync helpers
-src/core/boards.js       Faceted Stone themes, engraving patterns, board SVG and effect accents
+src/core/boards.js       Faceted Stone themes, engraving patterns, board SVG, effect palettes
+                         and each theme's signature effects
 src/core/collection.js   Grandmaster Collection: material textures, inlays and ornamental frames
 src/core/styles.js       builds the CSS that overrides chess.com's board background, highlights and coordinates
 src/core/watcher.js      MutationObserver on <wc-chess-board>; diffs `.piece.wX.square-FR`
