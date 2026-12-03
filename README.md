@@ -6,7 +6,18 @@ The boards are original vector art, generated as SVG at runtime.
 
 ## Features
 
-**9 board themes**, all sharing one recipe: pale light squares, darker stone squares engraved with a facet pattern (facet, diamond or star), and a metal frame whose colour also tints the move highlights, coordinates and effects.
+**Grandmaster Collection (6 themes):** luxury-material boards with ornamental frames drawn just outside the board edge.
+
+| Theme | Light squares | Dark squares | Frame |
+|---|---|---|---|
+| Malachite & Calacatta | white marble, gold and grey veins | banded malachite, gold engraving with star | walnut with gold inlay |
+| Celestial Lapis & Pearl | mother-of-pearl shimmer | lapis with gold flecks, constellations and stars, plus orbit rings | navy with gold lines and star corners |
+| Black Lacquer & Gold | cream, some with seigaiha waves | black lacquer with kintsugi gold seams | black with gold corner brackets |
+| Burl Wood & Brass | amber burl | rosewood marquetry with brass X inlay | dark wood with brass corner plates |
+| Blush Alabaster & Rose Gold | blush marble | charcoal with rose-gold X and diamond, plus a large geometric overlay | blush marble with rose-gold lines |
+| Art Deco Noir & Champagne | champagne | black with gold sunburst fans and chevrons | black with stepped gold deco corners |
+
+**Faceted Stone (9 themes)**, all sharing one recipe: pale light squares, darker stone squares engraved with a facet pattern (facet, diamond or star), and a metal frame whose colour also tints the move highlights, coordinates and effects.
 
 | Theme | Stone | Frame | Engraving |
 |---|---|---|---|
@@ -51,7 +62,8 @@ Chrome shows a harmless "Unrecognized manifest key `browser_specific_settings`" 
 ```
 manifest.json            MV3 manifest; the content script runs on chess.com at document_start
 src/core/settings.js     defaults + chrome.storage.sync helpers
-src/core/boards.js       board themes, engraving patterns, board SVG and effect accents
+src/core/boards.js       Faceted Stone themes, engraving patterns, board SVG and effect accents
+src/core/collection.js   Grandmaster Collection: material textures, inlays and ornamental frames
 src/core/styles.js       builds the CSS that overrides chess.com's board background, highlights and coordinates
 src/core/watcher.js      MutationObserver on <wc-chess-board>; diffs `.piece.wX.square-FR`
                          classes into move events (handles captures, castling, en passant,
@@ -80,6 +92,7 @@ NODE_PATH=$(npm root -g) node scripts/build-icons.js  # regenerate icons from SV
 The dev scripts need Playwright with Chromium installed.
 
 ### Caveats
+The Grandmaster frames are drawn in a `::after` layer that extends about 3% beyond the board; if chess.com clips the area around the board, part of the frame may be hidden.
 chess.com changes its markup from time to time. The extension targets the current `wc-chess-board` / `.piece` / `square-XY` structure. Game-over detection looks for chess.com's game-over modal and is best-effort.
 
 ## Disclaimer

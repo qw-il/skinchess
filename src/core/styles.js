@@ -12,7 +12,12 @@
     const boardUri = SC.svgDataUri(SC.boardSVG(settings.boardTheme));
     let css = '/* SkinChess */\n';
     css += `${B}{background-image:url("${boardUri}") !important;background-size:100% 100% !important;background-color:${t.dark} !important;}\n`;
-    if (settings.boardFrame) {
+    if (settings.boardFrame && t.frameSVG) {
+      // Ornamental frame image in a layer just outside the board (the centre is transparent).
+      const frameUri = SC.svgDataUri(t.frameSVG());
+      css += `${B}{box-shadow:0 18px 48px rgba(0,0,0,0.5) !important;}\n`;
+      css += `${B}::after{content:'' !important;position:absolute !important;inset:-3.2% !important;background:url("${frameUri}") center/100% 100% no-repeat !important;pointer-events:none !important;z-index:1 !important;display:block !important;}\n`;
+    } else if (settings.boardFrame) {
       // Metal frame drawn outside the board so it never covers squares.
       css += `${B}{box-shadow:0 0 0 2px ${t.frame},0 0 0 9px ${t.frameDark},0 0 0 11px ${t.frame},0 14px 40px rgba(0,0,0,0.45) !important;border-radius:2px;}\n`;
     }

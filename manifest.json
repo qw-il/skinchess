@@ -26,6 +26,7 @@
       "js": [
         "src/core/settings.js",
         "src/core/boards.js",
+        "src/core/collection.js",
         "src/core/styles.js",
         "src/core/effects.js",
         "src/core/watcher.js",

@@ -84,11 +84,16 @@
   };
 
   function theme(id) {
-    return THEMES[id] || THEMES.slate;
+    return (SC.COLLECTION_THEMES || {})[id] || THEMES[id] || THEMES.slate;
   }
 
+  const cache = new Map();
   function boardSVG(id) {
     const t = theme(id);
+    if (t.render) {
+      if (!cache.has(id)) cache.set(id, t.render());
+      return cache.get(id);
+    }
     const engrave = PATTERNS[t.pattern] || PATTERNS.facet;
     let dark = '';
     let lines = '';
