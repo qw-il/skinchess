@@ -19,6 +19,13 @@
     for (let f = 1; f <= 8; f++)
       for (let r = 1; r <= 8; r++)
         css += `.skinchess-preview-board .square-${f}${r}{transform:translate(${(f - 1) * 100}%,${(8 - r) * 100}%)}`;
+    // Preview-only stand-in pieces (chess.com supplies its own piece images on the real site).
+    const GLYPH = { k: '\\265A', q: '\\265B', r: '\\265C', b: '\\265D', n: '\\265E', p: '\\265F' };
+    css += '.skinchess-preview-board .piece{display:flex;align-items:center;justify-content:center;font-size:var(--sc-glyph,26px);line-height:1}';
+    for (const [t, g] of Object.entries(GLYPH)) {
+      css += `.skinchess-preview-board .piece.w${t}::after{content:'${g}';color:#fafafa;-webkit-text-stroke:1px #3a3a3a}`;
+      css += `.skinchess-preview-board .piece.b${t}::after{content:'${g}';color:#2b2b2b;-webkit-text-stroke:1px #111}`;
+    }
     const el = doc.createElement('style');
     el.textContent = css;
     doc.head.appendChild(el);

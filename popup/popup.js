@@ -66,20 +66,13 @@
 
   // ---- Builders ---------------------------------------------------------------
   function buildShowcase() {
-    for (const [id, color] of [['showcaseBlack', 'b'], ['showcaseWhite', 'w']]) {
-      for (const type of ['k', 'q', 'b', 'n', 'r', 'p']) {
-        const img = document.createElement('img');
-        img.src = SC.svgDataUri(SC.pieceSVG(color, type));
-        img.alt = '';
-        $(id).appendChild(img);
-      }
-    }
+    $('boardThumb').src = SC.svgDataUri(SC.boardSVG());
   }
 
   function render() {
     $('enabled').checked = settings.enabled;
     document.body.classList.toggle('off', !settings.enabled);
-    for (const id of ['pieceAura', 'highlightStyle', 'moveEffect', 'captureEffect', 'gameOverEffect', 'intensity']) {
+    for (const id of ['highlightStyle', 'moveEffect', 'captureEffect', 'gameOverEffect', 'intensity']) {
       if (document.activeElement !== $(id)) $(id).value = settings[id];
     }
     for (const id of ['showCoordinates', 'landingBounce', 'boardFrame']) $(id).checked = settings[id];
@@ -95,7 +88,7 @@
       })
     );
     $('enabled').addEventListener('change', (e) => save({ enabled: e.target.checked }));
-    for (const id of ['pieceAura', 'highlightStyle', 'moveEffect', 'captureEffect', 'gameOverEffect']) {
+    for (const id of ['highlightStyle', 'moveEffect', 'captureEffect', 'gameOverEffect']) {
       $(id).addEventListener('change', (e) => {
         save({ [id]: e.target.value });
         if (e.target.dataset.preview) preview(e.target.dataset.preview);

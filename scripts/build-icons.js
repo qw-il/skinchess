@@ -1,18 +1,19 @@
-/* Renders icons/icon{16,32,48,128}.png from the extension's own knight SVG.
+/* Renders icons/icon{16,32,48,128}.png: a 4x4 crop of the Faceted Slate board in its gold frame.
  * Usage: node scripts/build-icons.js   (uses the pre-installed Playwright Chromium) */
 const path = require('path');
 const fs = require('fs');
 require('../src/core/settings.js');
-require('../src/core/pieces.js');
+require('../src/core/boards.js');
 const SC = globalThis.SkinChess;
 const { chromium } = require('playwright');
 
-const knight = SC.pieceSVG('b', 'n').replace('<svg ', '<svg x="8" y="6" width="112" height="112" ');
+const board = SC.boardSVG().replace('<svg ', '<svg x="14" y="14" width="200" height="200" ');
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2f4f2"/><stop offset="1" stop-color="#b9c2bf"/></linearGradient></defs>
-<rect width="128" height="128" rx="28" fill="url(#bg)"/>
-<path d="M0 64h64v64H28a28 28 0 0 1-28-28z M64 0h36a28 28 0 0 1 28 28v36H64z" fill="#ffffff" opacity="0.08"/>
-${knight}</svg>`;
+<defs><clipPath id="c"><rect x="14" y="14" width="100" height="100" rx="4"/></clipPath></defs>
+<rect width="128" height="128" rx="26" fill="#8d8468"/>
+<rect x="5" y="5" width="118" height="118" rx="22" fill="none" stroke="#d9cc9f" stroke-width="3"/>
+<g clip-path="url(#c)">${board}</g>
+<rect x="14" y="14" width="100" height="100" rx="4" fill="none" stroke="#e2c47a" stroke-width="2.5"/></svg>`;
 
 (async () => {
   const browser = await chromium.launch();

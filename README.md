@@ -1,15 +1,12 @@
 # SkinChess
 
-A browser extension that re-skins **chess.com** with a faceted **Emerald & Crystal** piece set on a **Faceted Slate** board, and adds animations: move effects, capture effects and game-over celebrations.
+A browser extension that re-skins the **chess.com** board with a **Faceted Slate** theme and adds animations: move effects, capture effects and game-over celebrations. Pieces are left exactly as chess.com draws them, so your chosen chess.com piece set still applies.
 
-All artwork is original vector art, generated as SVG at runtime. The extension ships no image assets apart from its icon.
+The board is original vector art, generated as SVG at runtime.
 
 ## Features
 
-**Emerald & Crystal pieces:** cut-gem pieces in deep emerald (black) and frosted crystal (white). Most pieces are built from a profile rendered as 8-sided facets, lit from the upper left, with triangular sub-facets, edge highlights and a sparkle. The knight is a hand-built low-poly head.
-**Piece aura:** none, soft shadow, gem glow, pulsing glow
-
-**Faceted Slate board:** near-white light squares, slate dark squares with an engraved faceted pattern, gold move highlights, tan coordinates and an optional champagne-gold frame.
+**Faceted Slate board:** near-white light squares, slate dark squares with an engraved diagonal-and-diamond facet pattern, gold move highlights, tan coordinates and an optional champagne-gold frame.
 
 **Animations**
 | Event | Options |
@@ -40,21 +37,20 @@ Chrome shows a harmless "Unrecognized manifest key `browser_specific_settings`" 
 ```
 manifest.json            MV3 manifest; the content script runs on chess.com at document_start
 src/core/settings.js     defaults + chrome.storage.sync helpers
-src/core/pieces.js       faceted piece generator (lathe profiles → octagonal facets) + materials
-src/core/boards.js       the Faceted Slate board SVG + theme colours
-src/core/styles.js       builds the CSS that overrides chess.com's .piece.wp / board backgrounds
+src/core/boards.js       the Faceted Slate board SVG, theme colours and effect accents
+src/core/styles.js       builds the CSS that overrides chess.com's board background, highlights and coordinates
 src/core/watcher.js      MutationObserver on <wc-chess-board>; diffs `.piece.wX.square-FR`
                          classes into move events (handles captures, castling, en passant,
                          promotion, takebacks)
 src/core/effects.js      canvas particle engine; positions are in board-square units,
                          so effects follow the board on scroll/resize
 src/core/runtime.js      glue: style injection, board discovery, effects, game-over detection
-src/core/mockboard.js    chess.com-shaped mini board used by the popup preview
+src/core/mockboard.js    chess.com-shaped mini board for the popup preview (symbol stand-in pieces)
 src/content/content.js   content-script entry
 popup/                   settings UI
 ```
 
-The skins are pure CSS overrides (`!important` background images), so chess.com's own drag-and-drop, premoves and animations keep working. Effects are drawn on a single click-through `<canvas>` overlay that runs only while particles are alive.
+The skin is a pure CSS override (`!important` background image), so chess.com's own drag-and-drop, premoves and animations keep working. Effects are drawn on a single click-through `<canvas>` overlay that runs only while particles are alive.
 
 ## Development
 

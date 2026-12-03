@@ -14,6 +14,8 @@
     coordOnDark: '#efe6c6',
     frame: '#b9ad86',
     frameDark: '#8d8468',
+    // Effect colours for white / black moves (gold and pale jade, to suit the board).
+    accent: { w: '#f1dca0', b: '#8fe0b8' },
   });
 
   function boardSVG() {
@@ -46,4 +48,5 @@
   }
 
   SC.boardSVG = boardSVG;
+  SC.accentFor = (color) => SC.BOARD.accent[color] || SC.BOARD.accent.w;
 })(typeof window !== 'undefined' ? window : globalThis);

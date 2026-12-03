@@ -23,6 +23,13 @@
     css += `wc-chess-board .square-${f}${r}{transform:translate(${(f-1)*100}%,${(8-r)*100}%)}`;
     css += `wc-chess-board.flipped .square-${f}${r}{transform:translate(${(8-f)*100}%,${(r-1)*100}%)}`;
   }
+  // Stand-in pieces: the real chess.com piece images aren't available offline.
+  const G = { k: '\\265A', q: '\\265B', r: '\\265C', b: '\\265D', n: '\\265E', p: '\\265F' };
+  css += '.piece{display:flex;align-items:center;justify-content:center;font-size:54px;line-height:1}';
+  for (const [t, g] of Object.entries(G)) {
+    css += `.piece.w${t}::after{content:'${g}';color:#fafafa;-webkit-text-stroke:1.5px #333}`;
+    css += `.piece.b${t}::after{content:'${g}';color:#2b2b2b;-webkit-text-stroke:1px #000}`;
+  }
   document.head.insertAdjacentHTML('beforeend', `<style>${css}</style>`);
 </script>
 </head>

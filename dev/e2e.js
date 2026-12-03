@@ -89,7 +89,6 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await popup.screenshot({ path: path.join(OUT, `fx-end-${v}.png`), clip: { x: 0, y: 50, width: 360, height: 300 } });
   }
   await popup.click('.tab[data-tab="style"]');
-  await popup.selectOption('#pieceAura', 'glow');
   await popup.click('#boardFrame');
   await popup.click('#boardFrame');
   await popup.click('#demoBtn');

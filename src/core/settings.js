@@ -8,7 +8,6 @@
     boardFrame: true,
     showCoordinates: true,
     highlightStyle: 'theme', // 'theme' (gold) | 'default'
-    pieceAura: 'shadow', // 'none' | 'shadow' | 'glow' | 'pulse'
     moveEffect: 'ripple', // 'none' | 'ripple' | 'sparkle' | 'comet' | 'dust'
     captureEffect: 'explosion', // 'none' | 'explosion' | 'shatter' | 'lightning' | 'vortex'
     landingBounce: true,
