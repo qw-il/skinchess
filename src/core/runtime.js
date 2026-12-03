@@ -76,7 +76,7 @@
       const rect = board.getBoundingClientRect();
       if (rect.width < 40) return;
       const color = ev.color;
-      const accent = SC.accentFor(color);
+      const accent = SC.accentFor(color, s.boardTheme);
       const ctx = {
         board,
         to: SC.squareGeom(board, ev.to),
@@ -90,7 +90,7 @@
         SC.CAPTURE_FX[s.captureEffect](this.engine, Object.assign({}, ctx, {
           to: SC.squareGeom(board, ev.capturedAt),
           capturedColor: capColor,
-          capturedAccent: SC.accentFor(capColor),
+          capturedAccent: SC.accentFor(capColor, s.boardTheme),
         }));
       } else if (s.moveEffect !== 'none' && SC.MOVE_FX[s.moveEffect]) {
         SC.MOVE_FX[s.moveEffect](this.engine, ctx);

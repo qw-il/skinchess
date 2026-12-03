@@ -7,7 +7,7 @@ require('../src/core/boards.js');
 const SC = globalThis.SkinChess;
 const { chromium } = require('playwright');
 
-const board = SC.boardSVG().replace('<svg ', '<svg x="14" y="14" width="200" height="200" ');
+const board = SC.boardSVG('slate').replace('<svg ', '<svg x="14" y="14" width="200" height="200" ');
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
 <defs><clipPath id="c"><rect x="14" y="14" width="100" height="100" rx="4"/></clipPath></defs>
 <rect width="128" height="128" rx="26" fill="#8d8468"/>

@@ -8,12 +8,12 @@
 
   SC.buildCSS = function (settings) {
     if (!settings.enabled) return '';
-    const t = SC.BOARD;
-    const boardUri = SC.svgDataUri(SC.boardSVG());
+    const t = SC.boardTheme(settings.boardTheme);
+    const boardUri = SC.svgDataUri(SC.boardSVG(settings.boardTheme));
     let css = '/* SkinChess */\n';
     css += `${B}{background-image:url("${boardUri}") !important;background-size:100% 100% !important;background-color:${t.dark} !important;}\n`;
     if (settings.boardFrame) {
-      // Champagne-gold frame drawn outside the board so it never covers squares.
+      // Metal frame drawn outside the board so it never covers squares.
       css += `${B}{box-shadow:0 0 0 2px ${t.frame},0 0 0 9px ${t.frameDark},0 0 0 11px ${t.frame},0 14px 40px rgba(0,0,0,0.45) !important;border-radius:2px;}\n`;
     }
     css += `${B} .coordinates .coordinate-light, ${B} .coordinate-light{fill:${t.coordOnLight} !important;color:${t.coordOnLight} !important;}\n`;

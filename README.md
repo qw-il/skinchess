@@ -1,12 +1,26 @@
 # SkinChess
 
-A browser extension that re-skins the **chess.com** board with a **Faceted Slate** theme and adds animations: move effects, capture effects and game-over celebrations. Pieces are left exactly as chess.com draws them, so your chosen chess.com piece set still applies.
+A browser extension that re-skins the **chess.com** board with faceted stone themes in metal frames, and adds animations: move effects, capture effects and game-over celebrations. Pieces are left exactly as chess.com draws them, so your chosen chess.com piece set still applies.
 
-The board is original vector art, generated as SVG at runtime.
+The boards are original vector art, generated as SVG at runtime.
 
 ## Features
 
-**Faceted Slate board:** near-white light squares, slate dark squares with an engraved diagonal-and-diamond facet pattern, gold move highlights, tan coordinates and an optional champagne-gold frame.
+**9 board themes**, all sharing one recipe: pale light squares, darker stone squares engraved with a facet pattern (facet, diamond or star), and a metal frame whose colour also tints the move highlights, coordinates and effects.
+
+| Theme | Stone | Frame | Engraving |
+|---|---|---|---|
+| Slate & Gold | slate grey | gold | facet |
+| Onyx & Rose Gold | warm onyx | rose gold | diamond |
+| Jade & Brass | jade green | brass | facet |
+| Midnight & Silver | navy | silver | star |
+| Lagoon & Gold | deep teal | gold | diamond |
+| Sandstone & Bronze | sandstone | bronze | diamond |
+| Amethyst & Platinum | violet | platinum | star |
+| Obsidian & Copper | near-black | copper | facet |
+| Ivory & Champagne | taupe | champagne | facet |
+
+The frame can be switched off, and highlights can follow the frame colour or use chess.com's default.
 
 **Animations**
 | Event | Options |
@@ -37,7 +51,7 @@ Chrome shows a harmless "Unrecognized manifest key `browser_specific_settings`" 
 ```
 manifest.json            MV3 manifest; the content script runs on chess.com at document_start
 src/core/settings.js     defaults + chrome.storage.sync helpers
-src/core/boards.js       the Faceted Slate board SVG, theme colours and effect accents
+src/core/boards.js       board themes, engraving patterns, board SVG and effect accents
 src/core/styles.js       builds the CSS that overrides chess.com's board background, highlights and coordinates
 src/core/watcher.js      MutationObserver on <wc-chess-board>; diffs `.piece.wX.square-FR`
                          classes into move events (handles captures, castling, en passant,

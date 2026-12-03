@@ -65,12 +65,28 @@
   }
 
   // ---- Builders ---------------------------------------------------------------
-  function buildShowcase() {
-    $('boardThumb').src = SC.svgDataUri(SC.boardSVG());
+  function buildThemeGrid() {
+    for (const [id, t] of Object.entries(SC.BOARD_THEMES)) {
+      const card = document.createElement('div');
+      card.className = 'theme';
+      card.dataset.value = id;
+      card.title = t.name;
+      const img = document.createElement('img');
+      img.src = SC.svgDataUri(SC.boardSVG(id));
+      img.alt = '';
+      img.style.boxShadow = `0 0 0 2px ${t.frame}, 0 0 0 5px ${t.frameDark}, 0 0 0 6px ${t.frame}`;
+      const name = document.createElement('div');
+      name.className = 'name';
+      name.textContent = t.name;
+      card.append(img, name);
+      card.addEventListener('click', () => save({ boardTheme: id }));
+      $('themeGrid').appendChild(card);
+    }
   }
 
   function render() {
     $('enabled').checked = settings.enabled;
+    for (const c of $('themeGrid').children) c.classList.toggle('selected', c.dataset.value === settings.boardTheme);
     document.body.classList.toggle('off', !settings.enabled);
     for (const id of ['highlightStyle', 'moveEffect', 'captureEffect', 'gameOverEffect', 'intensity']) {
       if (document.activeElement !== $(id)) $(id).value = settings[id];
@@ -111,7 +127,7 @@
     });
   }
 
-  buildShowcase();
+  buildThemeGrid();
   wire();
   SC.loadSettings().then((s) => {
     settings = s;

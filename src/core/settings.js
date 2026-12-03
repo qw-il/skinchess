@@ -5,6 +5,7 @@
 
   SC.DEFAULTS = Object.freeze({
     enabled: true,
+    boardTheme: 'slate',
     boardFrame: true,
     showCoordinates: true,
     highlightStyle: 'theme', // 'theme' (gold) | 'default'

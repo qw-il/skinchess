@@ -91,6 +91,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await popup.click('.tab[data-tab="style"]');
   await popup.click('#boardFrame');
   await popup.click('#boardFrame');
+  for (const id of ['onyx', 'jade', 'midnight', 'lagoon', 'sandstone', 'amethyst', 'obsidian', 'ivory', 'slate']) await popup.click(`#themeGrid .theme[data-value="${id}"]`);
   await popup.click('#demoBtn');
   await sleep(4000);
   await popup.screenshot({ path: path.join(OUT, '9-popup-demo.png') });
