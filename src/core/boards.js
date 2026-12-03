@@ -186,6 +186,22 @@
   };
   const DEFAULT_SIG = { move: 'ripple', capture: 'explosion', end: 'confetti' };
 
+  // ---- Piece tint -------------------------------------------------------------
+  // chess.com's own piece images are gradient-mapped (by brightness) onto these tones, so the
+  // pieces keep their shape and shading but take on the theme's stone + metal. Each list runs
+  // shadow -> highlight; `outline` is a thin rim that keeps pieces readable on either square.
+  function pieceTones(id) {
+    const t = theme(id);
+    const metal = t.frame;
+    const deep = mix(t.dark[1], '#000000', 0.55);
+    const base = {
+      w: [mix(t.dark[1], '#000000', 0.45), mix(t.light, t.dark[0], 0.45), mix(t.light, metal, 0.3), mix(t.light, '#ffffff', 0.55), '#ffffff'],
+      b: [mix(deep, '#000000', 0.4), deep, mix(t.dark[0], '#000000', 0.3), mix(t.dark[0], metal, 0.55), mix(metal, '#ffffff', 0.35)],
+      outline: { w: mix(t.dark[1], '#000000', 0.35), b: metal },
+    };
+    return Object.assign(base, t.pieces || {});
+  }
+
   SC.BOARD_THEMES = THEMES;
   SC.boardTheme = theme;
   SC.boardSVG = boardSVG;
@@ -193,4 +209,5 @@
   SC.themePalette = palette;
   SC.themeSignature = (id) => SIGNATURES[id] || DEFAULT_SIG;
   SC.mixColor = mix;
+  SC.pieceTones = pieceTones;
 })(typeof window !== 'undefined' ? window : globalThis);

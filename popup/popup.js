@@ -102,7 +102,7 @@
     for (const id of ['highlightStyle', 'moveEffect', 'captureEffect', 'gameOverEffect', 'intensity']) {
       if (document.activeElement !== $(id)) $(id).value = settings[id];
     }
-    for (const id of ['showCoordinates', 'landingBounce', 'boardFrame']) $(id).checked = settings[id];
+    for (const id of ['showCoordinates', 'landingBounce', 'boardFrame', 'pieceTint']) $(id).checked = settings[id];
     $('intensityOut').textContent = `${Math.round(settings.intensity * 100)}%`;
   }
 
@@ -121,7 +121,7 @@
         if (e.target.dataset.preview) preview(e.target.dataset.preview);
       });
     }
-    for (const id of ['showCoordinates', 'landingBounce', 'boardFrame']) {
+    for (const id of ['showCoordinates', 'landingBounce', 'boardFrame', 'pieceTint']) {
       $(id).addEventListener('change', (e) => {
         save({ [id]: e.target.checked });
         if (e.target.dataset.preview) preview(e.target.dataset.preview);

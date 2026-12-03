@@ -34,10 +34,30 @@
         (this.doc.head || this.doc.documentElement).appendChild(this.styleEl);
       }
       this.styleEl.textContent = SC.buildCSS(this.settings);
+      this._filters();
       if (!this.settings.enabled) this.engine.clear();
     }
 
+    // The piece-tint filters must be in the page's own DOM for `filter:url(#id)` to resolve.
+    _filters() {
+      const host = this.doc.body;
+      if (!host) return;
+      const markup = this.settings.enabled && this.settings.pieceTint ? SC.pieceFilterSVG(this.settings) : '';
+      if (!this.filterEl || !this.filterEl.isConnected) {
+        this.filterEl = this.doc.createElement('div');
+        this.filterEl.id = 'skinchess-filters';
+        this.filterEl.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden;pointer-events:none';
+        host.appendChild(this.filterEl);
+        this.filterMarkup = null;
+      }
+      if (this.filterMarkup !== markup) {
+        this.filterEl.innerHTML = markup;
+        this.filterMarkup = markup;
+      }
+    }
+
     scan() {
+      this._filters();
       for (const [board, w] of this.watchers) {
         if (!board.isConnected) {
           w.disconnect();

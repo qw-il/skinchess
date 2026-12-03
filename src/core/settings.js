@@ -8,6 +8,7 @@
     boardTheme: 'slate',
     boardFrame: true,
     showCoordinates: true,
+    pieceTint: true, // recolour chess.com's pieces to match the board theme
     highlightStyle: 'theme', // 'theme' (gold) | 'default'
     // Effects: 'theme' plays the board theme's signature effect (see SC.themeSignature); others are fixed picks.
     moveEffect: 'theme', // 'none' | 'theme' | 'ripple' | 'sparkle' | 'comet' | 'dust' | 'facet' | 'stardust' | 'goldleaf' | 'petal' | 'rays'

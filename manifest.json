@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "SkinChess — Skins & Animations for chess.com",
   "short_name": "SkinChess",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A faceted slate board skin and move/capture animations for chess.com.",
   "icons": {
     "16": "icons/icon16.png",

@@ -29,6 +29,41 @@
       css += `${B} .hint{background-color:${t.highlightEdge} !important;opacity:0.7 !important;}\n`;
       css += `${B} .capture-hint{border-color:${t.highlightEdge} !important;opacity:0.85 !important;}\n`;
     }
+    if (settings.pieceTint) {
+      // Filters live in an inline <svg id="skinchess-filters"> (see SC.pieceFilterSVG) injected by the runtime.
+      css += `${B} .piece:is(.wp,.wn,.wb,.wr,.wq,.wk){filter:url(#skinchess-pw) !important;}\n`;
+      css += `${B} .piece:is(.bp,.bn,.bb,.br,.bq,.bk){filter:url(#skinchess-pb) !important;}\n`;
+    }
     return css;
+  };
+
+  const rgb = (h) => [1, 3, 5].map((i) => (parseInt(h.slice(i, i + 2), 16) / 255).toFixed(3));
+
+  function pieceFilter(id, tones, outline) {
+    const ch = [[], [], []];
+    for (const tone of tones) rgb(tone).forEach((v, i) => ch[i].push(v));
+    const L = '0.2126 0.7152 0.0722 0 0';
+    return (
+      `<filter id="${id}" x="-15%" y="-15%" width="130%" height="135%" color-interpolation-filters="sRGB">` +
+      // Brightness -> theme tones (gradient map); alpha untouched.
+      `<feColorMatrix in="SourceGraphic" type="matrix" values="${L} ${L} ${L} 0 0 0 1 0" result="lum"/>` +
+      `<feComponentTransfer in="lum" result="tone"><feFuncR type="table" tableValues="${ch[0].join(' ')}"/>` +
+      `<feFuncG type="table" tableValues="${ch[1].join(' ')}"/><feFuncB type="table" tableValues="${ch[2].join(' ')}"/></feComponentTransfer>` +
+      // Thin rim in the outline colour so the piece reads on light and dark squares alike.
+      `<feMorphology in="SourceAlpha" operator="dilate" radius="1.1" result="fat"/>` +
+      `<feFlood flood-color="${outline}" flood-opacity="0.95"/><feComposite in2="fat" operator="in" result="rim"/>` +
+      `<feGaussianBlur in="SourceAlpha" stdDeviation="1.6"/><feOffset dy="1.6" result="sb"/>` +
+      `<feFlood flood-color="#000" flood-opacity="0.35"/><feComposite in2="sb" operator="in" result="shadow"/>` +
+      `<feMerge><feMergeNode in="shadow"/><feMergeNode in="rim"/><feMergeNode in="tone"/></feMerge></filter>`
+    );
+  }
+
+  /** Inline SVG holding the white / black piece filters for the current theme. */
+  SC.pieceFilterSVG = function (settings) {
+    const p = SC.pieceTones(settings.boardTheme);
+    return (
+      '<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">' +
+      `<defs>${pieceFilter('skinchess-pw', p.w, p.outline.w)}${pieceFilter('skinchess-pb', p.b, p.outline.b)}</defs></svg>`
+    );
   };
 })(typeof window !== 'undefined' ? window : globalThis);

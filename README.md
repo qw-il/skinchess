@@ -1,6 +1,8 @@
 # SkinChess
 
-A browser extension that re-skins the **chess.com** board with faceted stone themes in metal frames, and adds animations: move effects, capture effects and game-over celebrations. Pieces are left exactly as chess.com draws them, so your chosen chess.com piece set still applies.
+A browser extension that re-skins the **chess.com** board with faceted stone themes in metal frames, and adds animations: move effects, capture effects and game-over celebrations.
+
+**Pieces** keep chess.com's own artwork (Neo or whichever set you picked there) but, with *Match pieces to theme* on, are recoloured to suit the board: an SVG gradient-map filter maps each piece's shading onto the theme's tones (ivory whites, black pieces in the theme's dark stone with metal highlights) and adds a thin rim (dark on white pieces, the frame metal on black pieces) so they stay easy to read on both square colours. Turn it off to see chess.com's original colours.
 
 The boards are original vector art, generated as SVG at runtime.
 
